@@ -13,7 +13,7 @@ Table of Contents
 
 6. Non-functional Requirements
 
-7. User Interface Requirements
+7. User Interface Requirements (Wireframe)
 
 7.1 Workflow
 
