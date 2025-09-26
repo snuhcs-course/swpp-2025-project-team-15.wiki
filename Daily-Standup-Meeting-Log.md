@@ -21,4 +21,5 @@
 - (김온): UI 만들기
 #### 다음 회의 안건
 - 디자인 피드백 및 wireframe 만들기?
-- 
+- requirement & specification 작성하기
+- 주말 간 업무 성과 보고?
