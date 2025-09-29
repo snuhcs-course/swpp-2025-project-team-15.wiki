@@ -4,7 +4,7 @@
 - ✅ Yesterday: Fixed bug in login API
 - 🔧 Today: Implement password reset feature
 - ⚠️ Blockers: Waiting on UI design from Bob
-
+---  
 
 ### Date: 2025-09-25 (14:40 - 15:15)
 #### 참석자: 김온, 김하늘, 김호인, 조영욱  
@@ -12,7 +12,7 @@
 - 추측 강도 설정, 왼쪽 정렬, 입력 방식에 따라 말풍선 색 변경, 휴지통은 꾹 눌러야 나타남
 - 정규 standup meeting 시간 = 17시에 카톡으로 보고하기
 - class diagram 담당: 김호인 (due:10.03)
-
+---  
 
 ### Date: 2025-09-26 (17:00 - 19:20)
 #### 참석자: 김온, 김하늘, 김호인, 조영욱, 김민규
@@ -26,3 +26,4 @@
 - 디자인 피드백 및 wireframe 만들기?
 - 주말 간 업무 성과 보고?
 - ai api 토론
+---  
