@@ -27,3 +27,22 @@
 - 주말 간 업무 성과 보고?
 - ai api 토론
 ---  
+
+### Date: 2025-09-26 (19:30 - 20:15)
+#### 참석자: 김온, 김하늘, 김호인, 조영욱, 김민규
+#### 회의 내용
+- UI 파트 분담 (implement skeleton)
+- 합치는 motion 정의
+- 로그인 기능 동작 확인
+- UI Design 피드백 공유  
+#### 다음 회의 전까지 할 것
+- 김온 : UI 만들기 및 wireframe 완성 
+- 김민규 : navigation bar 및 UI component 구현 / design document and 
+requirement specification 정리 
+- 김호인 : daily widget 3,6 skeleton 구현
+- 김하늘 : calendar widget skeleton 구현
+- 조영욱 : daily widget 5 skeleton 구현 
+#### 다음 회의 안건
+- UI Detail 구현 
+- 내부 flow 구현 
+---  
