@@ -31,3 +31,56 @@ JWT: After a successful login, the Express server provides a JWT to the client, 
 The above diagram is the MVC diagram. Our project follows MVC design pattern and we will request or respond JSON data from Android views to server models via API endpoints.
 ## 2.2. Class Diagrams and Data Models
 ### 2.2.1 Android Class Diagram
+Our project's architecture can be summarized as a structured system with three main roles: the View, the Controller, and the Model.
+
+1. View-Controller Separation
+The View and Controller are designed as separate components. The Views are represented by the XML layout files (e.g., activity_login.xml), which are responsible solely for the user interface. The Controllers, on the other hand, are the Activity classes (e.g., LoginActivity, DailyWriteActivity). They act as the central hub, taking user input from the View, processing it, and managing navigation between different screens.
+
+2. Independent Data and Business Logic
+Data and business logic are kept independent from the user interface. Data models like Memo and DateCell simply define the data's structure without any logic. The core business logic is handled by dedicated classes such as SessionManager (for authentication), CalendarUtils (for date calculations), and DiaryRepository (for data fetching). These classes operate independently and are called upon by the Controller when needed.
+
+3. The Role of Adapters
+Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a list of data models and convert them into a format that can be efficiently displayed by UI components like RecyclerView. This approach allows for a clean separation of concerns, ensuring that the UI can be updated efficiently without needing to manage the data directly, leading to a more robust and maintainable architecture.
+
+<!--StartFragment--><google-sheets-html-origin><!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}-->
+Class | Role | Members | Relationships with Other Classes
+-- | -- | -- | --
+LoginActivity | Login Screen (Controller) | Properties: binding, apiService  Methods: onCreate(), setupListeners(), handleLogin() | - Contains ActivityLoginBinding- Uses AuthApiService- Depends on SessionManager- Creates RegistrationActivity and CalendarActivity
+RegistrationActivity | Registration Screen (Controller) | Properties: binding, apiServiceMethods: onCreate(), setupListeners(), handleSignup() | - Contains ActivityRegistrationBinding- Uses AuthApiService- Uses SignupRequest, SignupResponse
+DailyWriteActivity | Memo Creation Screen (Controller) | Properties: date, recyclerView, memoAdapter, dateTextViewMethods: onCreate(), onNewIntent(), handleIntent(), setupNavigationBar() | - Contains MemoAdapter- Uses Memo object- Creates DailyReadActivity, SumActivity, CalendarActivity
+SumActivity | Summary Screen (Controller) | Properties: date, recyclerView, memoAdapterMethods: onCreate(), setupNavigationBar() | - Contains MemoAdapter- Uses Memo object- Creates DailyWriteActivity, DailyReadActivity, CalendarActivity
+DailyReadActivity | Diary Reading Screen (Controller) | Properties: currentDate, repoKeyFormatter, displayFormatterMethods: onCreate(), updateUI() | - Depends on DiaryRepository- Creates DailyWriteActivity (commented out)
+CalendarActivity | Calendar Screen (Controller) | Properties: calendarViewPager, tvMonthYear, monthAdapter, emojiMap, currentLanguageMethods: onCreate(), setStatisticBtnListener(), setNavigationBar(), setCustomCalendar(), updateMonthYearTitle(), loadEventData(), getEventEmoji() | - Contains MonthAdapter- Creates DailyWriteActivity- Depends on DayAdapter
+SessionManager | Login Session Management | Properties: PREFS_NAME, KEY_USER_ID, sharedPreferences, keyStoreMethods: init(), saveSession(), getToken(), getUserId(), isLoggedIn(), clearSession() | - Used by LoginActivity- Contains SharedPreferences, KeyStore
+MemoAdapter | Memo List Adapter | Properties: memoListMethods: onCreateViewHolder(), onBindViewHolder(), getItemCount() | - Contains a List of Memo objects- Creates MemoViewHolder
+DayAdapter | Day Cell Adapter | Properties: days, activityMethods: onCreateViewHolder(), onBindViewHolder(), getItemCount()  Inner Class: DayViewHolder | - Contains a List of DateCell objects- Depends on CalendarActivity- Creates DailyReadActivity
+MonthAdapter | Month Adapter | Properties: activity, START_POSITION, baseYearMonthMethods: onCreateViewHolder(), onBindViewHolder(), getItemCount()  Inner Class: MonthViewHolder | - Depends on CalendarActivity- Creates DayAdapter and MonthData- Depends on CalendarUtils
+CalendarUtils | Calendar Utilities | Methods: getMonthData() | - Uses MonthData and DateCell
+Memo | Memo Data Model | Properties: content, timestampType: data class | - Used by MemoAdapter
+DateCell | Date Cell Data Model | Properties: day, isCurrentMonth, dateStringType: data class | - Used by DayAdapter- Contained within MonthData
+MonthData | Month Data Model | Properties: year, month, daysType: data class | - Used by MonthAdapter and CalendarUtils- Contains a List of DateCell objects
+
+<!--EndFragment-->
+
+
+### 2.2.2 Backend Class Diagram
+<img width="500" height="400" alt="스크린샷 2025-10-05 045705" src="https://github.com/user-attachments/assets/86bdc2d4-0047-407e-8586-a356c7e9f30f" />
+
+### 2.2.3 DB Model
+#### E-R Diagram
+
+## 2.3. Implementation Details
+### 2.3.1 Frontend
+
+### 2.3.2 Backend
+#### 2.3.2.1 API
+
+### 2.3.3 AI
+#### 2.3.3.1 API
+
+# 3. Testing
+## 3.1 Development Testing
+Frontend focuses on UI and Backend focuses on main logics
+### 3.1.1 Frontend Testing
+### 3.1.2 Backend Testing (FastAPI)
+## 3.2 Acceptance Testing
