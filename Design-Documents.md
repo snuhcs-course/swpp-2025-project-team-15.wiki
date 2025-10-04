@@ -7,7 +7,8 @@
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-level Architecture
-![alt]("https://github.com/user-attachments/assets/55b8eea9-4f2e-472d-95f5-6336176185bf")
+<img width="1000" height="500" alt="스크린샷 2025-10-05 035256" src="https://github.com/user-attachments/assets/3be9c4d8-60b5-4f9c-8e16-4c0fdf710d69" />
+
 High-Level Architecture
 Our project consists of a frontend and a backend.
 
@@ -24,3 +25,9 @@ Retrofit (Android) ↔ Express (Node.js): All user requests, such as logging in 
 Express (Node.js) ↔ MySQL: The Express server accesses the MySQL database to perform data operations, such as storing new memos or retrieving user information.
 
 JWT: After a successful login, the Express server provides a JWT to the client, which is then used to authenticate subsequent API requests.
+### 2.1.2 MVC Diagram
+<img width="1000" height="500" alt="스크린샷 2025-10-05 042929" src="https://github.com/user-attachments/assets/1871c39e-85c4-4b24-83fe-2db9821bd817" />
+
+The above diagram is the MVC diagram. Our project follows MVC design pattern and we will request or respond JSON data from Android views to server models via API endpoints.
+## 2.2. Class Diagrams and Data Models
+### 2.2.1 Android Class Diagram
