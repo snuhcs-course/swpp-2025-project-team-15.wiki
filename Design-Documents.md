@@ -7,7 +7,7 @@
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-level Architecture
-![alt](url)
+![alt]("https://github.com/user-attachments/assets/55b8eea9-4f2e-472d-95f5-6336176185bf")
 High-Level Architecture
 Our project consists of a frontend and a backend.
 
