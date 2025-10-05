@@ -72,7 +72,7 @@
 |---|---|---|---|---|---|
 | Yesterday(한 일) | PR conflict 해결하고 merge | 귀여운 테마 제작 중 | requirement specification 작성 | design documents 작성 | merge 문제 해결 | 
 | Today(할 일) | Proejct Structure 리팩토링 | 귀여운 테마 제작 중 | requirement specification 작성 | design documents 작성 | X |
-| Blockers | PR conflict  | X | X | X | X |
+| Blockers | X | X | X | X | X |
 
 ---
 ### Date: 2025-10-05 (17:00 - 17:10)
@@ -80,5 +80,5 @@
 |---|---|---|---|---|---|
 | Yesterday(한 일) | Proejct Structure 리팩토링 | 귀여운 테마 제작 중 | 캘린더 ui 만들고 PR함 | design documents 작성 | X |
 | Today(할 일) | X | 귀여운 테마 제작 중 | X | X | 데모 영샹 녹화 및 readMe 작성 |
-| Blockers | PR conflict  | X | X | X | X | X |
+| Blockers |X | X | X | X | X |
 
