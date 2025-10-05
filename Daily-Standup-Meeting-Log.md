@@ -75,3 +75,9 @@
 | Blockers |  | X | X | X |  |
 
 ---
+### Date: 2025-10-05 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) |  | 귀여운 테마 제작 중 | X | design document 작성 |  |
+| Today(할 일) |  | 귀여운 테마 제작 중 | requirement specification 작성 | design document 작성 |  |
+| Blockers |  | X | X | X |  |
