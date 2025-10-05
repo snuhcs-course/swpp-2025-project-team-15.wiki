@@ -1,10 +1,4 @@
-형식
-### Date: 20XX-XX-XX (XX:XX - XX:XX)
-#### 👤 Alice
-- ✅ Yesterday: Fixed bug in login API
-- 🔧 Today: Implement password reset feature
-- ⚠️ Blockers: Waiting on UI design from Bob
----  
+# 1. 정기회의
 
 ### Date: 2025-09-25 (14:40 - 15:15)
 #### 참석자: 김온, 김하늘, 김호인, 조영욱  
@@ -37,8 +31,7 @@
 - UI Design 피드백 공유  
 #### 다음 회의 전까지 할 것
 - 김온 : UI 만들기 및 wireframe 완성 
-- 김민규 : navigation bar 및 UI component 구현 / design document and 
-requirement specification 정리 
+- 김민규 : navigation bar 및 UI component 구현 / design document and requirement specification 정리 
 - 김호인 : daily widget 3,6 skeleton 구현
 - 김하늘 : calendar widget skeleton 구현
 - 조영욱 : daily widget 5 skeleton 구현 
@@ -46,3 +39,36 @@ requirement specification 정리
 - UI Detail 구현 
 - 내부 flow 구현 
 ---  
+
+### Date: 2025-10-03 (17:10 - 18:00)
+#### 참석자: 김온, 김하늘, 김호인, 조영욱, 김민규
+#### 회의 내용
+- 구현한 ui 코드 및 기능 리뷰
+#### 다음 회의 전까지 할 것
+- 김온 : 귀여운 ui 테마 디자인
+- 김민규 : PR conflict 해결 및 merge
+- 김호인 : design document 작성
+- 김하늘 : requirement specification 작성
+- 조영욱 : daily widget 5 에러 해결
+#### 다음 회의 안건
+- 
+---  
+
+# 2. Daily Standup Meeting Log
+
+### Date: 2025-10-03 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) | ui component 구현 | 여우 아이콘 완성 | 캘린더 ui 만들고 PR함 | widget 3, 6 제작 | DailyReadActivity.kt와 read_activity.xml 수정(widget 5) |
+| Today(할 일) | PR conflict 해결하고 merge | 새로운 귀여운 테마 만들기 | requirement specification 작성 | design documents 중 class diagram 제외하고 작성 | merge할 때 문제 생기는 사항 대응 |
+| Blockers | PR conflict  | X | X | X | X |
+
+---  
+### Date: 2025-10-04 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) |  | 귀여운 테마 제작 중 | X | design document 작성 |  |
+| Today(할 일) |  | 귀여운 테마 제작 중 | requirement specification 작성 | design document 작성 |  |
+| Blockers |  | X | X | X |  |
+
+---
