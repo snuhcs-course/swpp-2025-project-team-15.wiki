@@ -87,6 +87,7 @@ As a user who wants to keep a diary, I want to be notified to leave a note on a 
 
 https://www.figma.com/design/iDBr6wTtiImdSut7xZM9zE/%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%B4%88%EC%95%882?node-id=0-1&p=f&fuid=1487711458690843893  
 
+<img width="1186" height="662" alt="image" src="https://github.com/user-attachments/assets/5342feff-8a18-457e-b624-6a78d453d6ae" />
 
 ---
 Table of Contents
