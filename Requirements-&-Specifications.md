@@ -3,6 +3,7 @@
 | version | date | message |
 |---|---|---|
 | 1.0 | 2025-10-04 | initial |
+| 1.1 | 2025-10-05 | added Competitive Landscape and Functional/Nonfunctional requirements |
 
 
 ## Project abstract
