@@ -78,9 +78,9 @@ As a user who wants to keep a diary, I want to be notified to leave a note on a 
 
 ## Nonfunctional Requirements
 
-- Security: Customers data will be encrypted when stored, and will not be accessible to third-parties without customers consent.
-- Latency: All data loading must happen in no more than 1 second. It must take no more than 1 sec to merge two memos, and no more than 3 secs to create a diary at once.
-- Compatibility: The application must operate reliably on all Android devices running API level 24 (Nougat) or higher.
+- **Security**: Customers data will be encrypted when stored, and will not be accessible to third-parties without customers consent.
+- **Latency**: All data loading must happen in no more than 1 second. It must take no more than 1 sec to merge two memos, and no more than 3 secs to create a diary at once.
+- **Compatibility**: The application must operate reliably on all Android devices running API level 24 (Nougat) or higher.
 ---
 
 ## UI Wireframe
