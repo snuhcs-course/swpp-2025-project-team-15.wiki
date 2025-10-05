@@ -70,15 +70,15 @@
 ### Date: 2025-10-04 (17:00 - 17:10)
 |  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
 |---|---|---|---|---|---|
-| Yesterday(한 일) | ui component 구현 | 여우 아이콘 완성 | 캘린더 ui 만들고 PR함 | widget 3, 6 제작 | DailyReadActivity.kt와 read_activity.xml 수정(widget 5) |
-| Today(할 일) | PR conflict 해결하고 merge | 새로운 귀여운 테마 만들기 | requirement specification 작성 | design documents 중 class diagram 제외하고 작성 | merge할 때 문제 생기는 사항 대응 |
+| Yesterday(한 일) | PR conflict 해결하고 merge | 귀여운 테마 제작 중 | requirement specification 작성 | widget 3, 6 제작 | merge 문제 해결 | 
+| Today(할 일) | Proejct Structure 리팩토링 | 귀여운 테마 제작 중 | requirement specification 작성 | design documents 작성 | x |
 | Blockers | PR conflict  | X | X | X | X |
 
 ---
 ### Date: 2025-10-05 (17:00 - 17:10)
 |  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
 |---|---|---|---|---|---|
-| Yesterday(한 일) | ui component 구현 | 여우 아이콘 완성 | 캘린더 ui 만들고 PR함 | widget 3, 6 제작 | DailyReadActivity.kt와 read_activity.xml 수정(widget 5) |
-| Today(할 일) | PR conflict 해결하고 merge | 새로운 귀여운 테마 만들기 | requirement specification 작성 | design documents 중 class diagram 제외하고 작성 | merge할 때 문제 생기는 사항 대응 |
+| Yesterday(한 일) | Proejct Structure 리팩토링 | 귀여운 테마 제작 중 | 캘린더 ui 만들고 PR함 | design documents 작성 | x |
+| Today(할 일) | x | 귀여운 테마 제작 중 | x | x | 데모 영샹 녹화 및 readMe 작성 |
 | Blockers | PR conflict  | X | X | X | X |
 
