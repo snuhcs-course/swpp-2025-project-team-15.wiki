@@ -33,7 +33,7 @@ These are users who would benefit most from Sumdays' differentiated AI-powered f
 
 ## Competitive Landscape
 
-|  | 하루콩 | 마이모리 | **Sumdays** |
+|  |  | 마이모리 | **Sumdays** |
 |---|---|---|---|
 | Voice Input/Recording |  | X | O |
 | Diary Reconstruction from Fragmented Memos |  | O | O |
