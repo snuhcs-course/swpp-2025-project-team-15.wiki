@@ -33,9 +33,21 @@ These are users who would benefit most from Sumdays' differentiated AI-powered f
 
 ## Competitive Landscape
 
-|  |  |  | **Sumdays** |
+|  | 하루콩 | 마이모리 | **Sumdays** |
 |---|---|---|---|
-|  |  |  |  |
+| Voice Input/Recording |  | X | O |
+| Diary Reconstruction from Fragmented Memos |  | O | O |
+| AI Diary Generation |  | O | O |
+| Provision of Various Diary Styles |  | X | O |
+| AI Extraction and Generation of Personal Journaling Style |  | X | O |
+| Setting of AI Inference Strength for Diary Generation |  | X | O |
+| Photo Scanning for Diary Input and Storage |  | X | O |
+| Daily and Weekly Summaries |  | O | O |
+| Emotion Extraction |  | O | O |
+| Emotion Statistics/Metrics |  | O | O |
+| Direct Input Reminders (Reminders allowing immediate entry from the notification bar) |  | X | O |
+| Past Diary-Based Contextual Reminders |  | X | O |
+| Editing Event Order and Prioritization (Manual arrangement and designation of importance for memo events) |  | X | O |
 
 ---
 
