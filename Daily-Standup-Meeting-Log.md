@@ -24,7 +24,7 @@
     - ai api 토론
 
 ---  
-### Date: 2025-09-26 (19:30 - 20:15)
+### Date: 2025-09-29 (19:30 - 20:15)
 - **참석자:** 김온, 김하늘, 김호인, 조영욱, 김민규
 - **회의 내용:** 
     - UI 파트 분담 (implement skeleton)
@@ -56,6 +56,16 @@
     - .
 
 ---  
+### Date: 2025-10-06 (19:30 - 20:10)
+- **참석자:** 김온, 김하늘, 김호인, 조영욱, 김민규
+- **회의 내용:** 
+    - schedule 업데이트 및 역할 분담
+- **다음 회의 전까지 할 것:**
+    - 스케쥴 참고
+- **다음 회의 안건:**
+    - .
+
+---  
 
 # 2. Daily Standup Meeting Log
 
@@ -79,14 +89,14 @@
 |  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
 |---|---|---|---|---|---|
 | Yesterday(한 일) | Proejct Structure 리팩토링 | 귀여운 테마 제작 중 | requirement specification 작성 | design documents 작성 | X |
-| Today(할 일) | X | 귀여운 테마 제작 중 | X | X | 데모 영샹 녹화 및 readMe 작성 |
+| Today(할 일) | X | 귀여운 테마 제작 중 | X | X | 데모 영상 녹화 및 readMe 작성 |
 | Blockers |X | X | X | X | X |
 
 ---
 ### Date: 2025-10-06 (17:00 - 17:10)
 |  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
 |---|---|---|---|---|---|
-| Yesterday(한 일) | X | X | X | X | 데모 영샹 녹화 및 readMe 작성 |
+| Yesterday(한 일) | X | X | X | X | 데모 영상 녹화 및 readMe 작성 |
 | Today(할 일) | DB 구조 설계 | class diagram 작성 | api 리스트 및 class diagram 작성 | class diagram 작성 | class diagram 작성 |
 | Blockers |X | X | X | X | X |
 
