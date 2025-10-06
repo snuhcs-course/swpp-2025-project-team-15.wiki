@@ -86,7 +86,7 @@
 ### Date: 2025-10-06 (17:00 - 17:10)
 |  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
 |---|---|---|---|---|---|
-| Yesterday(한 일) | X | X | 귀여운 테마 제작 | X | 데모 영샹 녹화 및 readMe 작성 |
-| Today(할 일) | DB 구조 설계 | class diagram 작성 | class diagram 작성 | class diagram 작성 | class diagram 작성 |
+| Yesterday(한 일) | X | X | X | X | 데모 영샹 녹화 및 readMe 작성 |
+| Today(할 일) | DB 구조 설계 | class diagram 작성 | api 리스트 및 class diagram 작성 | class diagram 작성 | class diagram 작성 |
 | Blockers |X | X | X | X | X |
 
