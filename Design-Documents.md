@@ -4,6 +4,8 @@
 | version | date | message |
 |---|---|---|
 | 1.0 | 2025-10-04 | initial |
+| 1.1 | 2025-10-07 | added backend/ai api |
+
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-level Architecture
@@ -74,9 +76,11 @@ MonthData | Month Data Model | Properties: year, month, daysType: data class | -
 
 ### 2.3.2 Backend
 #### 2.3.2.1 API
+https://docs.google.com/spreadsheets/d/1MJ_ZW7pfDGD6P6tcOB9NWApBRCmv3Z2C1eo9jW6cCjg/edit?usp=sharing
 
 ### 2.3.3 AI
 #### 2.3.3.1 API
+https://docs.google.com/spreadsheets/d/1MJ_ZW7pfDGD6P6tcOB9NWApBRCmv3Z2C1eo9jW6cCjg/edit?usp=sharing
 
 # 3. Testing
 ## 3.1 Development Testing
