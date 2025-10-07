@@ -100,3 +100,11 @@
 | Today(할 일) | DB 구조 설계 | class diagram 작성 | api 리스트 및 class diagram 작성 | class diagram 작성 | class diagram 작성 |
 | Blockers |X | X | X | X | X |
 
+---
+### Date: 2025-10-07 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) | X | 9-패치 만들기 + 예시 적용 | 백엔드/ai api 리스트 만들기| X | X |
+| Today(할 일) | db 스키마 설계 | 9-패치 만들기 + 예시 적용 | 프론트엔드 캘린더 부분 다이어그램 | 프론트엔드 dailywrite 부분 다이어그램 | class diagram 작성 |
+| Blockers |X | X | 일기 합치는 부분 구현시 메모 db 구조 필요 | X | X |
+
