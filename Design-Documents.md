@@ -69,7 +69,7 @@ MonthData | Month Data Model | Properties: year, month, daysType: data class | -
 <img width="500" height="400" alt="스크린샷 2025-10-05 045705" src="https://github.com/user-attachments/assets/86bdc2d4-0047-407e-8586-a356c7e9f30f" />
 
 ### 2.2.3 DB Model
-<img width="589" height="860" alt="Image" src="https://github.com/user-attachments/assets/e52f8135-53d2-4c6d-829c-483f3335c243" />
+<img width="620" height="1034" alt="Image" src="https://github.com/user-attachments/assets/f4368600-c924-4fd6-92e0-0663176adb08" />
 
 ## 2.3. Implementation Details
 ### 2.3.1 Frontend
