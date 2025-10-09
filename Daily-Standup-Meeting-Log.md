@@ -108,3 +108,19 @@
 | Today(할 일) | db 스키마 설계 | 9-패치 만들기 + 예시 적용 | 프론트엔드 캘린더 부분 다이어그램 | 프론트엔드 dailywrite 부분 다이어그램 | class diagram 작성 |
 | Blockers |X | X | 일기 합치는 부분 구현시 메모 db 구조 필요 | X | X |
 
+---
+### Date: 2025-10-08 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) | db 스키마 설계 | X | X| class diagram 내 파트 그리기 | X |
+| Today(할 일) | class diagram 작성 | class diagram 그리기 | 프론트엔드 캘린더 부분 다이어그램/지금까지의 코드 이해 | 코드 짜기 | class diagram 작성 |
+| Blockers |X | X | X | X | X |
+
+---
+### Date: 2025-10-09 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) | class diagram 작성 및 DB 스키마 설계  | 말풍선 merge 기능 구현 | class diagram 캘린더 부분 | class diagram 수정, dailywrite 구현 시작 | class diagram 작성 |
+| Today(할 일) | SQL 구축 | 말풍선 merge 기능 구현 | 메모->일기 구현 | dailywrite 완성 | dailyread 구현 |
+| Blockers |X | X | X | X | X |
+
