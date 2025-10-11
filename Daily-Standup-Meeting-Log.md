@@ -143,3 +143,11 @@
 | Today(할 일) | SQL 구축 | 말풍선 merge 기능 구현 | 메모->일기 구현 | dailywrite 완성 | dailyread 구현 |
 | Blockers |X | X | X | X | X |
 
+---
+### Date: 2025-10-10 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) | X  | X | X | X | X |
+| Today(할 일) | db - 백엔드 구현 | merge undo 기능 구현 | ai관련 api 재정리 및 구현 | 메모 로컬 저장 구현 | 화면 내 일기 편집 구현 |
+| Blockers |X | X | X | X | X |
+
