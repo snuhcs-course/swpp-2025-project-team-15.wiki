@@ -100,12 +100,12 @@ Frontend focuses on UI and Backend focuses on main logics
 
 | 기능 | 설명 | Endpoint | Method |
 |------|------|-----------|---------|
-| Get a Daily Entry | 특정 날짜의 일기 전체 조회 | `/api/daily/{date}` | GET |
-| Get Specific Fields | 특정 필드만 조회 | `/api/daily/{date}?include=f1,f2` | GET |
-| Get Excluding Fields | 특정 필드 제외 조회 | `/api/daily/{date}?exclude=f1,f2` | GET |
-| Create a Daily Entry | 새로운 일기 생성 | `/api/daily` | POST |
-| Update a Daily Entry | 일기 내용(icon_name, diary, ai_comment) 수정 | `/api/daily/{date}` | PATCH |
-| Delete a Daily Entry | 특정 일기 삭제 | `/api/daily/{date}` | DELETE |
+| Get a Daily Entry | 특정 날짜의 전체 엔트리 데이터(diary, memos, photos, ai_comment, icon_name 등) 조회 | `/api/daily/{date}` | GET |
+| Get Specific Fields | 특정 필드(diary, memos, photos 등)만 선택적으로 조회 | `/api/daily/{date}?include=f1,f2` | GET |
+| Get Excluding Fields | 특정 필드를 제외한 나머지 엔트리 데이터 조회 | `/api/daily/{date}?exclude=f1,f2` | GET |
+| Create a Daily Entry | 새로운 날짜 엔트리를 생성 (기본 구조 초기화) | `/api/daily` | POST |
+| Update a Daily Entry | 엔트리의 필드(icon_name, diary, ai_comment 등) 수정 | `/api/daily/{date}` | PATCH |
+| Delete a Daily Entry | 특정 날짜의 엔트리 및 관련 데이터 전체 삭제 | `/api/daily/{date}` | DELETE |
 
 <details>
 <summary>📄 GET /api/daily/{date}</summary>
@@ -216,9 +216,9 @@ Frontend focuses on UI and Backend focuses on main logics
 
 | 기능 | 설명 | Endpoint | Method |
 |------|------|-----------|---------|
-| Create Photo | 사진 생성 (base64 인코딩) | `/api/daily/{date}/photos` | POST |
-| Delete Photo | 사진 삭제 | `/api/daily/{date}/photos/{inner_id}` | DELETE |
-| Change Photo Order | 사진 순서 변경 | `/api/daily/{date}/photos/order` | PATCH |
+| Upload Photo | 사용자가 첨부한 사진을 업로드하고 DB에 등록 | `/api/daily/{date}/photos` | POST |
+| Delete Photo | 등록된 사진 삭제 | `/api/daily/{date}/photos/{inner_id}` | DELETE |
+| Change Photo Order | 사진 표시 순서 변경 | `/api/daily/{date}/photos/order` | PATCH |
 
 <details>
 <summary>📄 POST /api/daily/{date}/photos</summary>
@@ -252,8 +252,8 @@ Frontend focuses on UI and Backend focuses on main logics
 
 | 기능 | 설명 | Endpoint | Method |
 |------|------|-----------|---------|
-| Generate AI Comment | AI가 일기 내용을 분석하고 코멘트를 생성 | `/api/ai/comment` | POST |
-| Analyze Sentiment | 일기 전체의 감정 분석 수행 | `/api/ai/sentiment` | POST |
+| Generate AI Comment | AI가 엔트리 내용을 분석하고 코멘트를 생성 | `/api/ai/comment` | POST |
+| Analyze Sentiment | 엔트리 전체의 감정 분석 수행 | `/api/ai/sentiment` | POST |
 | Summarize Weekly/Monthly | 주간 또는 월간 요약 생성 | `/api/ai/summary` | POST |
 
 <details>
