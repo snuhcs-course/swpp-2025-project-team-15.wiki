@@ -88,3 +88,49 @@ Frontend focuses on UI and Backend focuses on main logics
 ### 3.1.1 Frontend Testing
 ### 3.1.2 Backend Testing (FastAPI)
 ## 3.2 Acceptance Testing
+
+
+### test 
+
+# 📘 API Endpoints — Daily Entry Service
+
+이 문서는 **Daily Entry(일기)** 기능 및 그 하위 리소스인  
+**Memo**, **Photo** 관련 API Endpoint를 정리한 문서입니다.  
+
+---
+
+## 💾 DB: Daily Entry
+
+| 기능 | 설명 | Endpoint | Method |
+|------|------|-----------|---------|
+| **Get a Daily Entry** | 특정 날짜의 일기 전체 조회 | `/api/daily/{date}` | `GET` |
+| **Get Specific Fields** | 특정 필드만 조회 | `/api/daily/{date}?include=f1,f2` | `GET` |
+| **Get Excluding Fields** | 특정 필드 제외 조회 | `/api/daily/{date}?exclude=f1,f2` | `GET` |
+| **Create a Daily Entry** | 새로운 일기 생성 | `/api/daily` | `POST` |
+| **Update a Daily Entry** | 일기 내용(icon_name, diary, ai_comment) 수정 | `/api/daily/{date}` | `PATCH` |
+| **Delete a Daily Entry** | 특정 일기 삭제 | `/api/daily/{date}` | `DELETE` |
+
+---
+
+<details>
+<summary>📄 <b>GET /api/daily/{date}</b></summary>
+
+**Description**  
+특정 날짜의 일기 및 하위 데이터(memos, photos 등)를 조회합니다.  
+
+**Response Example**
+```json
+{
+  "date": "2025-10-14",
+  "icon_name": "happy",
+  "diary": "오늘 하루는 평화로웠다.",
+  "ai_comment": "오늘도 수고했어요!",
+  "memos": [
+    { "inner_id": 1, "order": 2, "content": "아침 산책", "memo_time": "08:30" },
+    { "inner_id": 2, "order": 1, "content": "커피 마심", "memo_time": "10:00" }
+  ],
+  "photos": [
+    { "inner_id": 1, "order": 1, "base64Image": "data:image..." },
+    { "inner_id": 2, "order": 2, "base64Image": "data:image..." }
+  ]
+}
