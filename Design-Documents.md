@@ -75,12 +75,225 @@ MonthData | Month Data Model | Properties: year, month, daysType: data class | -
 ### 2.3.1 Frontend
 
 ### 2.3.2 Backend
-#### 2.3.2.1 API
-https://docs.google.com/spreadsheets/d/1MJ_ZW7pfDGD6P6tcOB9NWApBRCmv3Z2C1eo9jW6cCjg/edit?usp=sharing
 
-### 2.3.3 AI
-#### 2.3.3.1 API
-https://docs.google.com/spreadsheets/d/1MJ_ZW7pfDGD6P6tcOB9NWApBRCmv3Z2C1eo9jW6cCjg/edit?usp=sharing
+### 2.3.3 API Endpoints — Daily Entry & AI Service
+## 💾 DB: Daily Entry
+
+| Function | Description | Endpoint | Method |
+|-----------|-------------|-----------|---------|
+| Get a Daily Entry | Retrieve all entry data (diary, memos, photos, ai_comment, icon_name, etc.) for a specific date | `/api/daily/{date}` | GET |
+| Get Specific Fields | Retrieve only selected fields (e.g., diary, memos, photos) | `/api/daily/{date}?include=f1,f2` | GET |
+| Get Excluding Fields | Retrieve entry data excluding specific fields | `/api/daily/{date}?exclude=f1,f2` | GET |
+| Create a Daily Entry | Create a new daily entry (initialize basic structure) | `/api/daily` | POST |
+| Update a Daily Entry | Update fields of an entry (icon_name, diary, ai_comment, etc.) | `/api/daily/{date}` | PATCH |
+| Delete a Daily Entry | Delete an entry and all related data for a specific date | `/api/daily/{date}` | DELETE |
+
+<details>
+<summary>📄 GET /api/daily/{date}</summary>
+
+```json
+{
+  "date": "2025-10-14",
+  "icon_name": "happy",
+  "diary": "It was a peaceful day.",
+  "ai_comment": "You did great today!",
+  "memos": [
+    { "inner_id": 1, "order": 2, "content": "Morning walk", "memo_time": "08:30" },
+    { "inner_id": 2, "order": 1, "content": "Had coffee", "memo_time": "10:00" }
+  ],
+  "photos": [
+    { "inner_id": 1, "order": 1, "base64Image": "data:image..." },
+    { "inner_id": 2, "order": 2, "base64Image": "data:image..." }
+  ]
+}
+```
+- Returns all fields (icon_name, diary, ai_comment, memos, photos)  
+- If a field is empty:  
+  - 1:1 fields (`icon_name`, `diary`, `ai_comment`) → `""`  
+  - 1:N fields (`photos`, `memos`) → `[]`
+</details>
+
+
+<details>
+<summary>📄 PATCH /api/daily/{date}</summary>
+
+```json
+{
+  "icon_name": "happy",
+  "diary": null,
+  "ai_comment": ""
+}
+```
+- 모든 필드는 optional  
+- 삭제하고 싶은 필드는 `""` 로 전달  
+- 기존 데이터 유지하려면 필드 생략  
+</details>
+
+<details>
+<summary>📄 POST /api/daily</summary>
+
+```json
+{
+  "date": "2023-10-20"
+}
+```
+</details>
+
+---
+
+## 📝 DB: Memo (Nested under Daily Entry)
+
+| Function | Description | Endpoint | Method |
+|-----------|-------------|-----------|---------|
+| Add Memo | Add a memo and register it in the DB | `/api/daily/{date}/memos` | POST |
+| Modify Memo | Update an existing memo | `/api/daily/{date}/memos/{inner_id}` | PATCH |
+| Delete Memo | Delete an existing memo | `/api/daily/{date}/memos/{inner_id}` | DELETE |
+| Change Memo Order | Change the display order of memos | `/api/daily/{date}/memos/order` | PATCH |
+
+<details>
+<summary>📄 POST /api/daily/{date}/memos</summary>
+
+```json
+{
+  "content": "Had dinner",
+  "time": "23:11",
+  "inner_id": 3,
+  "order": 3
+}
+```
+</details>
+
+<details>
+<summary>📄 PATCH /api/daily/{date}/memos/{inner_id}</summary>
+
+```json
+{
+  "content": "Skipped dinner",
+  "time": "23:10",
+  "order": 3
+}
+```
+- `inner_id`: immutable  
+- `order`: must be consecutive starting from 1, no duplicates  
+- All parameters optional  
+</details>
+
+<details>
+<summary>📄 PATCH /api/daily/{date}/memos/order</summary>
+
+```json
+{
+  "1": 2,
+  "2": 1,
+  "3": 3
+}
+```
+- Key: `inner_id` (string)  
+- Value: new `order` value  
+</details>
+
+---
+
+## 📸 DB: Photo (Nested under Daily Entry)
+
+| Function | Description | Endpoint | Method |
+|-----------|-------------|-----------|---------|
+| Upload Photo | Upload a user photo and register it in the DB | `/api/daily/{date}/photos` | POST |
+| Delete Photo | Delete a registered photo | `/api/daily/{date}/photos/{inner_id}` | DELETE |
+| Change Photo Order | Change the display order of photos | `/api/daily/{date}/photos/order` | PATCH |
+
+<details>
+<summary>📄 POST /api/daily/{date}/photos</summary>
+
+```json
+{
+  "base64Image": "data:image...",
+  "inner_id": 3,
+  "order": 3
+}
+```
+</details>
+
+<details>
+<summary>📄 PATCH /api/daily/{date}/photos/order</summary>
+
+```json
+{
+  "1": 2,
+  "2": 1,
+  "3": 3
+}
+```
+- Key: `inner_id` (string)  
+- Value: updated `order` value  
+</details>
+
+---
+
+## 🤖 AI Features
+
+| Function | Description | Endpoint | Method |
+|-----------|-------------|-----------|---------|
+| Merge two memos | - | `/api/ai/merge` | POST |
+| Summarize a single diary | Analyze a diary: summary, emotion score, emoji, feedback | `/api/ai/analyze` | POST |
+| Summarize week | - | `/api/ai/summarize-week` | POST |
+| Summarize month | - | `/api/ai/summarize-month` | POST |
+| image->text; diary | Convert diary image to text (must extract date) | `/api/ai/ocr/diary` | POST |
+| image->text; memo | Convert memo image to text | `/api/ai/ocr/memo` | POST |
+| speech->text | Convert voice memo to text | `/api/ai/stt/memo` | POST |
+| extract style | Extract diary writing style from image/DB diaries | `/api/ai/extract-style` | POST |
+
+<details>
+<summary>📄 POST /api/ai/merge</summary>
+
+</details>
+
+<details>
+<summary>📄 POST /api/ai/analyze</summary>
+
+</details>
+
+<details>
+<summary>📄 POST /api/ai/summarize-week</summary>
+
+</details>
+
+<details>
+<summary>📄 POST /api/ai/summarize-month</summary>
+
+</details>
+
+<details>
+<summary>📄 POST /api/ai/ocr/diary</summary>
+
+</details>
+
+<details>
+<summary>📄 POST /api/ai/ocr/memo</summary>
+
+</details>
+
+<details>
+<summary>📄 POST /api/ai/stt/memo</summary>
+
+</details>
+
+<details>
+<summary>📄 POST /api/ai/extract-style</summary>
+
+</details>
+
+---
+
+## ⚙️ Common Rules
+
+| Rule | Description |
+|------|--------------|
+| Empty field handling | 1:1 → `""`, 1:N → `[]` |
+| Delete request (PATCH) | Use `""` to delete a field |
+| Order update | JSON keys must be strings (`"1"`, `"2"`, etc.) |
+| `inner_id` | Unique and immutable |
+| All fields optional | PATCH supports partial updates |
 
 # 3. Testing
 ## 3.1 Development Testing
