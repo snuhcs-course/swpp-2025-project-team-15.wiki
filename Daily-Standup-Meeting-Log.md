@@ -179,3 +179,27 @@
 | Yesterday(한 일) | X  | X | ai 관련 api 정리 및 코드 스켈레톤 구현 | dailywrite 메모 작성/수정/삭제/위치변경 구현 | dailyread에서 일기 직접 수정 구현 |
 | Today(할 일) | api endponint 설계 | undo 버튼 연결 및 ui 재정비 | 메모2개합치기/전체합치기 구현 | X | dailyread에서 일기 직접 수정 구현 |
 | Blockers |X | X | X | X | X |
+
+---
+### Date: 2025-10-13 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) | api endpoint 설계  | 프론트엔드 회의 | 일기 분석 구현 및 python서버-node.js서버 연결 | 프론트엔드 회의 | 프론트엔드 회의 |
+| Today(할 일) | X | 프론트엔드 회의, ui 재정비 | 일기 분석 구현 및 python서버-node.js서버 연결 | 프론트엔드 회의 | 프론트엔드 회의 |
+| Blockers |X | X | X | X | X |
+
+---
+### Date: 2025-10-14 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) | X  | X | X | X | X |
+| Today(할 일) | 백엔드 회의 | X | 백엔드 회의 | X | X |
+| Blockers |X | X | X | X | X |
+
+---
+### Date: 2025-10-16 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) | X  | X | ai- merge/stt 구현 | X | X |
+| Today(할 일) | X | ui 재정비 | db 저장 구현 | X | X |
+| Blockers |X | X | X | X | X |
