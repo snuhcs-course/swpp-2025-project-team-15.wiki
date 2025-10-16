@@ -125,142 +125,175 @@ Frontend focuses on UI and Backend focuses on main logics
     { "inner_id": 2, "order": 2, "base64Image": "data:image..." }
   ]
 }
-모든 필드(icon_name, diary, ai_comment, memos, photos) 리턴
+```
+- 모든 필드(icon_name, diary, ai_comment, memos, photos) 리턴  
+- 값이 없는 경우  
+  - 1:1 필드(`icon_name`, `diary`, `ai_comment`) → `""`  
+  - 1:N 필드(`photos`, `memos`) → `[]`
+</details>
 
-값이 없는 경우
+<details>
+<summary>📄 PATCH /api/daily/{date}</summary>
 
-1:1 필드(icon_name, diary, ai_comment) → ""
-
-1:N 필드(photos, memos) → []
-
-</details> <details> <summary>📄 PATCH /api/daily/{date}</summary>
-json
-코드 복사
+```json
 {
   "icon_name": "happy",
   "diary": null,
   "ai_comment": ""
 }
-모든 필드는 optional
+```
+- 모든 필드는 optional  
+- 삭제하고 싶은 필드는 `""` 로 전달  
+- 기존 데이터 유지하려면 필드 생략  
+</details>
 
-삭제하고 싶은 필드는 "" 로 전달
+<details>
+<summary>📄 POST /api/daily</summary>
 
-기존 데이터 유지하려면 필드 생략
-
-</details> <details> <summary>📄 POST /api/daily</summary>
-json
-코드 복사
+```json
 {
   "date": "2023-10-20"
 }
+```
 </details>
-📝 DB: Memo (Nested under Daily Entry)
-기능	설명	Endpoint	Method
-Create Memo	메모 추가	/api/daily/{date}/memos	POST
-Modify Memo	메모 수정	/api/daily/{date}/memos/{inner_id}	PATCH
-Delete Memo	메모 삭제	/api/daily/{date}/memos/{inner_id}	DELETE
-Change Memo Order	메모 순서 변경	/api/daily/{date}/memos/order	PATCH
 
-<details> <summary>📄 POST /api/daily/{date}/memos</summary>
-json
-코드 복사
+---
+
+## 📝 DB: Memo (Nested under Daily Entry)
+
+| 기능 | 설명 | Endpoint | Method |
+|------|------|-----------|---------|
+| Create Memo | 메모 추가 | `/api/daily/{date}/memos` | POST |
+| Modify Memo | 메모 수정 | `/api/daily/{date}/memos/{inner_id}` | PATCH |
+| Delete Memo | 메모 삭제 | `/api/daily/{date}/memos/{inner_id}` | DELETE |
+| Change Memo Order | 메모 순서 변경 | `/api/daily/{date}/memos/order` | PATCH |
+
+<details>
+<summary>📄 POST /api/daily/{date}/memos</summary>
+
+```json
 {
   "content": "밥 먹었다",
   "time": "23:11",
   "inner_id": 3,
   "order": 3
 }
-</details> <details> <summary>📄 PATCH /api/daily/{date}/memos/{inner_id}</summary>
-json
-코드 복사
+```
+</details>
+
+<details>
+<summary>📄 PATCH /api/daily/{date}/memos/{inner_id}</summary>
+
+```json
 {
   "content": "밥 안 먹었어",
   "time": "23:10",
   "order": 3
 }
-inner_id: 수정 불가
+```
+- `inner_id`: 수정 불가  
+- `order`: 1부터 연속된 값, 중복 불가  
+- 모든 인자 optional  
+</details>
 
-order: 1부터 연속된 값, 중복 불가
+<details>
+<summary>📄 PATCH /api/daily/{date}/memos/order</summary>
 
-모든 인자 optional
-
-</details> <details> <summary>📄 PATCH /api/daily/{date}/memos/order</summary>
-json
-코드 복사
+```json
 {
   "1": 2,
   "2": 1,
   "3": 3
 }
-Key: inner_id (문자열로 전송)
-
-Value: 새로운 order 값
-
+```
+- Key: `inner_id` (문자열로 전송)  
+- Value: 새로운 `order` 값  
 </details>
-📸 DB: Photo (Nested under Daily Entry)
-기능	설명	Endpoint	Method
-Create Photo	사진 생성 (base64 인코딩)	/api/daily/{date}/photos	POST
-Delete Photo	사진 삭제	/api/daily/{date}/photos/{inner_id}	DELETE
-Change Photo Order	사진 순서 변경	/api/daily/{date}/photos/order	PATCH
 
-<details> <summary>📄 POST /api/daily/{date}/photos</summary>
-json
-코드 복사
+---
+
+## 📸 DB: Photo (Nested under Daily Entry)
+
+| 기능 | 설명 | Endpoint | Method |
+|------|------|-----------|---------|
+| Create Photo | 사진 생성 (base64 인코딩) | `/api/daily/{date}/photos` | POST |
+| Delete Photo | 사진 삭제 | `/api/daily/{date}/photos/{inner_id}` | DELETE |
+| Change Photo Order | 사진 순서 변경 | `/api/daily/{date}/photos/order` | PATCH |
+
+<details>
+<summary>📄 POST /api/daily/{date}/photos</summary>
+
+```json
 {
   "base64Image": "data:image...",
   "inner_id": 3,
   "order": 3
 }
-</details> <details> <summary>📄 PATCH /api/daily/{date}/photos/order</summary>
-json
-코드 복사
+```
+</details>
+
+<details>
+<summary>📄 PATCH /api/daily/{date}/photos/order</summary>
+
+```json
 {
   "1": 2,
   "2": 1,
   "3": 3
 }
-Key: inner_id (문자열로 전송)
-
-Value: 변경된 order 값
-
+```
+- Key: `inner_id` (문자열로 전송)  
+- Value: 변경된 `order` 값  
 </details>
-🤖 AI Features
-기능	설명	Endpoint	Method
-Generate AI Comment	AI가 일기 내용을 분석하고 코멘트를 생성	/api/ai/comment	POST
-Analyze Sentiment	일기 전체의 감정 분석 수행	/api/ai/sentiment	POST
-Summarize Weekly/Monthly	주간 또는 월간 요약 생성	/api/ai/summary	POST
 
-<details> <summary>📄 POST /api/ai/comment</summary>
-json
-코드 복사
+---
+
+## 🤖 AI Features
+
+| 기능 | 설명 | Endpoint | Method |
+|------|------|-----------|---------|
+| Generate AI Comment | AI가 일기 내용을 분석하고 코멘트를 생성 | `/api/ai/comment` | POST |
+| Analyze Sentiment | 일기 전체의 감정 분석 수행 | `/api/ai/sentiment` | POST |
+| Summarize Weekly/Monthly | 주간 또는 월간 요약 생성 | `/api/ai/summary` | POST |
+
+<details>
+<summary>📄 POST /api/ai/comment</summary>
+
+```json
 {
   "date": "2025-10-14",
   "diary": "오늘 하루는 평화로웠다."
 }
+```
 Response:
-
-json
-코드 복사
+```json
 {
   "ai_comment": "오늘도 수고 많았어요! 편안한 하루였네요."
 }
-</details> <details> <summary>📄 POST /api/ai/sentiment</summary>
-json
-코드 복사
+```
+</details>
+
+<details>
+<summary>📄 POST /api/ai/sentiment</summary>
+
+```json
 {
   "text": "오늘은 친구랑 싸워서 기분이 별로였다."
 }
+```
 Response:
-
-json
-코드 복사
+```json
 {
   "sentiment": "negative",
   "score": 0.24
 }
-</details> <details> <summary>📄 POST /api/ai/summary</summary>
-json
-코드 복사
+```
+</details>
+
+<details>
+<summary>📄 POST /api/ai/summary</summary>
+
+```json
 {
   "range": "weekly",
   "entries": [
@@ -269,18 +302,23 @@ json
     { "date": "2025-10-12", "diary": "가족과 함께 시간을 보냈다." }
   ]
 }
+```
 Response:
-
-json
-코드 복사
+```json
 {
   "summary": "이번 주는 날씨가 좋지 않았지만, 가족과의 따뜻한 시간이 많았던 주였습니다."
 }
+```
 </details>
-⚙️ Common Rules
-규칙	설명
-빈 필드 처리	1:1 → "", 1:N → []
-삭제 요청 (PATCH)	삭제할 필드는 "" 로 전달
-Order 변경 요청	JSON key는 string("1", "2")로 전송
-inner_id	고유 값, 수정 불가
-모든 필드 optional	PATCH 시 일부만 수정 가능
+
+---
+
+## ⚙️ Common Rules
+
+| 규칙 | 설명 |
+|------|------|
+| 빈 필드 처리 | 1:1 → `""`, 1:N → `[]` |
+| 삭제 요청 (PATCH) | 삭제할 필드는 `""` 로 전달 |
+| Order 변경 요청 | JSON key는 string(`"1"`, `"2"`)로 전송 |
+| `inner_id` | 고유 값, 수정 불가 |
+| 모든 필드 optional | PATCH 시 일부만 수정 가능 |
