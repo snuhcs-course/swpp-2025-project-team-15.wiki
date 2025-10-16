@@ -98,14 +98,14 @@ Frontend focuses on UI and Backend focuses on main logics
 
 ## 💾 DB: Daily Entry
 
-| 기능 | 설명 | Endpoint | Method |
-|------|------|-----------|---------|
-| Get a Daily Entry | 특정 날짜의 전체 엔트리 데이터(diary, memos, photos, ai_comment, icon_name 등) 조회 | `/api/daily/{date}` | GET |
-| Get Specific Fields | 특정 필드(diary, memos, photos 등)만 선택적으로 조회 | `/api/daily/{date}?include=f1,f2` | GET |
-| Get Excluding Fields | 특정 필드를 제외한 나머지 엔트리 데이터 조회 | `/api/daily/{date}?exclude=f1,f2` | GET |
-| Create a Daily Entry | 새로운 날짜 엔트리를 생성 (기본 구조 초기화) | `/api/daily` | POST |
-| Update a Daily Entry | 엔트리의 필드(icon_name, diary, ai_comment 등) 수정 | `/api/daily/{date}` | PATCH |
-| Delete a Daily Entry | 특정 날짜의 엔트리 및 관련 데이터 전체 삭제 | `/api/daily/{date}` | DELETE |
+| Function | Description | Endpoint | Method |
+|-----------|-------------|-----------|---------|
+| Get a Daily Entry | Retrieve all entry data (diary, memos, photos, ai_comment, icon_name, etc.) for a specific date | `/api/daily/{date}` | GET |
+| Get Specific Fields | Retrieve only selected fields (e.g., diary, memos, photos) | `/api/daily/{date}?include=f1,f2` | GET |
+| Get Excluding Fields | Retrieve entry data excluding specific fields | `/api/daily/{date}?exclude=f1,f2` | GET |
+| Create a Daily Entry | Create a new daily entry (initialize basic structure) | `/api/daily` | POST |
+| Update a Daily Entry | Update fields of an entry (icon_name, diary, ai_comment, etc.) | `/api/daily/{date}` | PATCH |
+| Delete a Daily Entry | Delete an entry and all related data for a specific date | `/api/daily/{date}` | DELETE |
 
 <details>
 <summary>📄 GET /api/daily/{date}</summary>
@@ -114,11 +114,11 @@ Frontend focuses on UI and Backend focuses on main logics
 {
   "date": "2025-10-14",
   "icon_name": "happy",
-  "diary": "오늘 하루는 평화로웠다.",
-  "ai_comment": "오늘도 수고했어요!",
+  "diary": "It was a peaceful day.",
+  "ai_comment": "You did great today!",
   "memos": [
-    { "inner_id": 1, "order": 2, "content": "아침 산책", "memo_time": "08:30" },
-    { "inner_id": 2, "order": 1, "content": "커피 마심", "memo_time": "10:00" }
+    { "inner_id": 1, "order": 2, "content": "Morning walk", "memo_time": "08:30" },
+    { "inner_id": 2, "order": 1, "content": "Had coffee", "memo_time": "10:00" }
   ],
   "photos": [
     { "inner_id": 1, "order": 1, "base64Image": "data:image..." },
@@ -126,29 +126,29 @@ Frontend focuses on UI and Backend focuses on main logics
   ]
 }
 ```
-- 모든 필드(icon_name, diary, ai_comment, memos, photos) 리턴  
-- 값이 없는 경우  
-  - 1:1 필드(`icon_name`, `diary`, `ai_comment`) → `""`  
-  - 1:N 필드(`photos`, `memos`) → `[]`
+- Returns all fields (icon_name, diary, ai_comment, memos, photos)  
+- If a field is empty:  
+  - 1:1 fields (`icon_name`, `diary`, `ai_comment`) → `""`  
+  - 1:N fields (`photos`, `memos`) → `[]`
 </details>
 
 ---
 
 ## 📝 DB: Memo (Nested under Daily Entry)
 
-| 기능 | 설명 | Endpoint | Method |
-|------|------|-----------|---------|
-| Add Memo | 사용자가 메모를 추가하고 DB에 등록 | `/api/daily/{date}/memos` | POST |
-| Modify Memo | 등록된 메모 내용 수정 | `/api/daily/{date}/memos/{inner_id}` | PATCH |
-| Delete Memo | 등록된 메모 삭제 | `/api/daily/{date}/memos/{inner_id}` | DELETE |
-| Change Memo Order | 메모 표시 순서 변경 | `/api/daily/{date}/memos/order` | PATCH |
+| Function | Description | Endpoint | Method |
+|-----------|-------------|-----------|---------|
+| Add Memo | Add a memo and register it in the DB | `/api/daily/{date}/memos` | POST |
+| Modify Memo | Update an existing memo | `/api/daily/{date}/memos/{inner_id}` | PATCH |
+| Delete Memo | Delete an existing memo | `/api/daily/{date}/memos/{inner_id}` | DELETE |
+| Change Memo Order | Change the display order of memos | `/api/daily/{date}/memos/order` | PATCH |
 
 <details>
 <summary>📄 POST /api/daily/{date}/memos</summary>
 
 ```json
 {
-  "content": "밥 먹었다",
+  "content": "Had dinner",
   "time": "23:11",
   "inner_id": 3,
   "order": 3
@@ -161,14 +161,14 @@ Frontend focuses on UI and Backend focuses on main logics
 
 ```json
 {
-  "content": "밥 안 먹었어",
+  "content": "Skipped dinner",
   "time": "23:10",
   "order": 3
 }
 ```
-- `inner_id`: 수정 불가  
-- `order`: 1부터 연속된 값, 중복 불가  
-- 모든 인자 optional  
+- `inner_id`: immutable  
+- `order`: must be consecutive starting from 1, no duplicates  
+- All parameters optional  
 </details>
 
 <details>
@@ -181,19 +181,19 @@ Frontend focuses on UI and Backend focuses on main logics
   "3": 3
 }
 ```
-- Key: `inner_id` (문자열로 전송)  
-- Value: 새로운 `order` 값  
+- Key: `inner_id` (string)  
+- Value: new `order` value  
 </details>
 
 ---
 
 ## 📸 DB: Photo (Nested under Daily Entry)
 
-| 기능 | 설명 | Endpoint | Method |
-|------|------|-----------|---------|
-| Upload Photo | 사용자가 첨부한 사진을 업로드하고 DB에 등록 | `/api/daily/{date}/photos` | POST |
-| Delete Photo | 등록된 사진 삭제 | `/api/daily/{date}/photos/{inner_id}` | DELETE |
-| Change Photo Order | 사진 표시 순서 변경 | `/api/daily/{date}/photos/order` | PATCH |
+| Function | Description | Endpoint | Method |
+|-----------|-------------|-----------|---------|
+| Upload Photo | Upload a user photo and register it in the DB | `/api/daily/{date}/photos` | POST |
+| Delete Photo | Delete a registered photo | `/api/daily/{date}/photos/{inner_id}` | DELETE |
+| Change Photo Order | Change the display order of photos | `/api/daily/{date}/photos/order` | PATCH |
 
 <details>
 <summary>📄 POST /api/daily/{date}/photos</summary>
@@ -217,32 +217,62 @@ Frontend focuses on UI and Backend focuses on main logics
   "3": 3
 }
 ```
-- Key: `inner_id` (문자열로 전송)  
-- Value: 변경된 `order` 값  
+- Key: `inner_id` (string)  
+- Value: updated `order` value  
 </details>
 
 ---
 
 ## 🤖 AI Features
 
-| 기능 | 설명 | Endpoint | Method |
-|------|------|-----------|---------|
-| Generate AI Comment | AI가 엔트리 내용을 기반으로 코멘트를 생성 | `/api/ai/comment` | POST |
-| Analyze Sentiment | 엔트리 전체의 감정 분석 수행 | `/api/ai/sentiment` | POST |
-| Summarize Weekly/Monthly | 주간 또는 월간 요약 생성 | `/api/ai/summary` | POST |
+| Function | Description | Endpoint | Method |
+|-----------|-------------|-----------|---------|
+| Merge two memos | - | `/api/ai/merge` | POST |
+| Summarize a single diary | Analyze a diary: summary, emotion score, emoji, feedback | `/api/ai/analyze` | POST |
+| Summarize week | - | `/api/ai/summarize-week` | POST |
+| Summarize month | - | `/api/ai/summarize-month` | POST |
+| image->text; diary | Convert diary image to text (must extract date) | `/api/ai/ocr/diary` | POST |
+| image->text; memo | Convert memo image to text | `/api/ai/ocr/memo` | POST |
+| speech->text | Convert voice memo to text | `/api/ai/stt/memo` | POST |
+| extract style | Extract diary writing style from image/DB diaries | `/api/ai/extract-style` | POST |
 
 <details>
-<summary>📄 POST /api/ai/comment</summary>
+<summary>📄 POST /api/ai/merge</summary>
 
 </details>
 
 <details>
-<summary>📄 POST /api/ai/sentiment</summary>
+<summary>📄 POST /api/ai/analyze</summary>
 
 </details>
 
 <details>
-<summary>📄 POST /api/ai/summary</summary>
+<summary>📄 POST /api/ai/summarize-week</summary>
+
+</details>
+
+<details>
+<summary>📄 POST /api/ai/summarize-month</summary>
+
+</details>
+
+<details>
+<summary>📄 POST /api/ai/ocr/diary</summary>
+
+</details>
+
+<details>
+<summary>📄 POST /api/ai/ocr/memo</summary>
+
+</details>
+
+<details>
+<summary>📄 POST /api/ai/stt/memo</summary>
+
+</details>
+
+<details>
+<summary>📄 POST /api/ai/extract-style</summary>
 
 </details>
 
@@ -250,10 +280,10 @@ Frontend focuses on UI and Backend focuses on main logics
 
 ## ⚙️ Common Rules
 
-| 규칙 | 설명 |
-|------|------|
-| 빈 필드 처리 | 1:1 → `""`, 1:N → `[]` |
-| 삭제 요청 (PATCH) | 삭제할 필드는 `""` 로 전달 |
-| Order 변경 요청 | JSON key는 string(`"1"`, `"2"`)로 전송 |
-| `inner_id` | 고유 값, 수정 불가 |
-| 모든 필드 optional | PATCH 시 일부만 수정 가능 |
+| Rule | Description |
+|------|--------------|
+| Empty field handling | 1:1 → `""`, 1:N → `[]` |
+| Delete request (PATCH) | Use `""` to delete a field |
+| Order update | JSON keys must be strings (`"1"`, `"2"`, etc.) |
+| `inner_id` | Unique and immutable |
+| All fields optional | PATCH supports partial updates |
