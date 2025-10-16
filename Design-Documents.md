@@ -132,41 +132,16 @@ Frontend focuses on UI and Backend focuses on main logics
   - 1:N 필드(`photos`, `memos`) → `[]`
 </details>
 
-<details>
-<summary>📄 PATCH /api/daily/{date}</summary>
-
-```json
-{
-  "icon_name": "happy",
-  "diary": null,
-  "ai_comment": ""
-}
-```
-- 모든 필드는 optional  
-- 삭제하고 싶은 필드는 `""` 로 전달  
-- 기존 데이터 유지하려면 필드 생략  
-</details>
-
-<details>
-<summary>📄 POST /api/daily</summary>
-
-```json
-{
-  "date": "2023-10-20"
-}
-```
-</details>
-
 ---
 
 ## 📝 DB: Memo (Nested under Daily Entry)
 
 | 기능 | 설명 | Endpoint | Method |
 |------|------|-----------|---------|
-| Create Memo | 메모 추가 | `/api/daily/{date}/memos` | POST |
-| Modify Memo | 메모 수정 | `/api/daily/{date}/memos/{inner_id}` | PATCH |
-| Delete Memo | 메모 삭제 | `/api/daily/{date}/memos/{inner_id}` | DELETE |
-| Change Memo Order | 메모 순서 변경 | `/api/daily/{date}/memos/order` | PATCH |
+| Add Memo | 사용자가 메모를 추가하고 DB에 등록 | `/api/daily/{date}/memos` | POST |
+| Modify Memo | 등록된 메모 내용 수정 | `/api/daily/{date}/memos/{inner_id}` | PATCH |
+| Delete Memo | 등록된 메모 삭제 | `/api/daily/{date}/memos/{inner_id}` | DELETE |
+| Change Memo Order | 메모 표시 순서 변경 | `/api/daily/{date}/memos/order` | PATCH |
 
 <details>
 <summary>📄 POST /api/daily/{date}/memos</summary>
@@ -252,63 +227,23 @@ Frontend focuses on UI and Backend focuses on main logics
 
 | 기능 | 설명 | Endpoint | Method |
 |------|------|-----------|---------|
-| Generate AI Comment | AI가 엔트리 내용을 분석하고 코멘트를 생성 | `/api/ai/comment` | POST |
+| Generate AI Comment | AI가 엔트리 내용을 기반으로 코멘트를 생성 | `/api/ai/comment` | POST |
 | Analyze Sentiment | 엔트리 전체의 감정 분석 수행 | `/api/ai/sentiment` | POST |
 | Summarize Weekly/Monthly | 주간 또는 월간 요약 생성 | `/api/ai/summary` | POST |
 
 <details>
 <summary>📄 POST /api/ai/comment</summary>
 
-```json
-{
-  "date": "2025-10-14",
-  "diary": "오늘 하루는 평화로웠다."
-}
-```
-Response:
-```json
-{
-  "ai_comment": "오늘도 수고 많았어요! 편안한 하루였네요."
-}
-```
 </details>
 
 <details>
 <summary>📄 POST /api/ai/sentiment</summary>
 
-```json
-{
-  "text": "오늘은 친구랑 싸워서 기분이 별로였다."
-}
-```
-Response:
-```json
-{
-  "sentiment": "negative",
-  "score": 0.24
-}
-```
 </details>
 
 <details>
 <summary>📄 POST /api/ai/summary</summary>
 
-```json
-{
-  "range": "weekly",
-  "entries": [
-    { "date": "2025-10-10", "diary": "오늘은 피곤했지만 보람찼다." },
-    { "date": "2025-10-11", "diary": "하루 종일 비가 왔다." },
-    { "date": "2025-10-12", "diary": "가족과 함께 시간을 보냈다." }
-  ]
-}
-```
-Response:
-```json
-{
-  "summary": "이번 주는 날씨가 좋지 않았지만, 가족과의 따뜻한 시간이 많았던 주였습니다."
-}
-```
 </details>
 
 ---
