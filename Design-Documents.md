@@ -44,25 +44,8 @@ Data and business logic are kept independent from the user interface. Data model
 3. The Role of Adapters
 Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a list of data models and convert them into a format that can be efficiently displayed by UI components like RecyclerView. This approach allows for a clean separation of concerns, ensuring that the UI can be updated efficiently without needing to manage the data directly, leading to a more robust and maintainable architecture.
 
-<!--StartFragment--><google-sheets-html-origin><!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}-->
-Class | Role | Members | Relationships with Other Classes
--- | -- | -- | --
-LoginActivity | Login Screen (Controller) | Properties: binding, apiService  Methods: onCreate(), setupListeners(), handleLogin() | - Contains ActivityLoginBinding- Uses AuthApiService- Depends on SessionManager- Creates RegistrationActivity and CalendarActivity
-RegistrationActivity | Registration Screen (Controller) | Properties: binding, apiServiceMethods: onCreate(), setupListeners(), handleSignup() | - Contains ActivityRegistrationBinding- Uses AuthApiService- Uses SignupRequest, SignupResponse
-DailyWriteActivity | Memo Creation Screen (Controller) | Properties: date, recyclerView, memoAdapter, dateTextViewMethods: onCreate(), onNewIntent(), handleIntent(), setupNavigationBar() | - Contains MemoAdapter- Uses Memo object- Creates DailyReadActivity, SumActivity, CalendarActivity
-SumActivity | Summary Screen (Controller) | Properties: date, recyclerView, memoAdapterMethods: onCreate(), setupNavigationBar() | - Contains MemoAdapter- Uses Memo object- Creates DailyWriteActivity, DailyReadActivity, CalendarActivity
-DailyReadActivity | Diary Reading Screen (Controller) | Properties: currentDate, repoKeyFormatter, displayFormatterMethods: onCreate(), updateUI() | - Depends on DiaryRepository- Creates DailyWriteActivity (commented out)
-CalendarActivity | Calendar Screen (Controller) | Properties: calendarViewPager, tvMonthYear, monthAdapter, emojiMap, currentLanguageMethods: onCreate(), setStatisticBtnListener(), setNavigationBar(), setCustomCalendar(), updateMonthYearTitle(), loadEventData(), getEventEmoji() | - Contains MonthAdapter- Creates DailyWriteActivity- Depends on DayAdapter
-SessionManager | Login Session Management | Properties: PREFS_NAME, KEY_USER_ID, sharedPreferences, keyStoreMethods: init(), saveSession(), getToken(), getUserId(), isLoggedIn(), clearSession() | - Used by LoginActivity- Contains SharedPreferences, KeyStore
-MemoAdapter | Memo List Adapter | Properties: memoListMethods: onCreateViewHolder(), onBindViewHolder(), getItemCount() | - Contains a List of Memo objects- Creates MemoViewHolder
-DayAdapter | Day Cell Adapter | Properties: days, activityMethods: onCreateViewHolder(), onBindViewHolder(), getItemCount()  Inner Class: DayViewHolder | - Contains a List of DateCell objects- Depends on CalendarActivity- Creates DailyReadActivity
-MonthAdapter | Month Adapter | Properties: activity, START_POSITION, baseYearMonthMethods: onCreateViewHolder(), onBindViewHolder(), getItemCount()  Inner Class: MonthViewHolder | - Depends on CalendarActivity- Creates DayAdapter and MonthData- Depends on CalendarUtils
-CalendarUtils | Calendar Utilities | Methods: getMonthData() | - Uses MonthData and DateCell
-Memo | Memo Data Model | Properties: content, timestampType: data class | - Used by MemoAdapter
-DateCell | Date Cell Data Model | Properties: day, isCurrentMonth, dateStringType: data class | - Used by DayAdapter- Contained within MonthData
-MonthData | Month Data Model | Properties: year, month, daysType: data class | - Used by MonthAdapter and CalendarUtils- Contains a List of DateCell objects
+<img width="1050" height="586" alt="android frontend diagram" src="https://github.com/user-attachments/assets/d481d3e0-8180-40e2-a387-531a7c200124" />
 
-<!--EndFragment-->
 
 
 ### 2.2.2 Backend Class Diagram
