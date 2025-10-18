@@ -46,10 +46,8 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
 
 <img width="1050" height="586" alt="android frontend diagram" src="https://github.com/user-attachments/assets/d481d3e0-8180-40e2-a387-531a7c200124" />
 
-
-
 ### 2.2.2 Backend Class Diagram
-<img width="500" height="400" alt="스크린샷 2025-10-05 045705" src="https://github.com/user-attachments/assets/86bdc2d4-0047-407e-8586-a356c7e9f30f" />
+<img width="1050" height="600" alt="android frontend diagram (1)" src="https://github.com/user-attachments/assets/5c8356f3-1b75-41f4-a864-33b083d498ac" />
 
 ### 2.2.3 DB Model
 <img width="791" height="1044" alt="Image" src="https://github.com/user-attachments/assets/5b0854ea-ce7b-4642-82b4-a763d4bafc48" />
