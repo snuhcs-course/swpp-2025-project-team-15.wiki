@@ -56,7 +56,7 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
 ## 2.3. Implementation Details
 ### 2.3.1 Frontend
 | Class | Method | Parameters | return | Descroption |
-|-----------|-------------|-----------|---------|----|
+|---|---|---|---|----------|
 SessionManager | init | context: Context | Unit | Initializes the SharedPreferences and loads the Android KeyStore instance. Generates a new secret key (KEY_ALIAS) if one does not already exist in the KeyStore.
 SessionManager | generateSecretKey | None | Unit | Creates a new 256-bit AES key and saves it to the Android KeyStore under KEY_ALIAS. Configures the key with GCM block mode for encryption purposes.
 SessionManager | getSecretKey | None | SecretKey | Retrieves the stored SecretKey from the Android KeyStore using KEY_ALIAS.
