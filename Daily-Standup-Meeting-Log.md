@@ -214,3 +214,11 @@
 | Yesterday(한 일) | X  | X | ai- merge/stt 구현 | X | X |
 | Today(할 일) | X | ui 재정비 | db 저장 구현 | X | X |
 | Blockers |X | X | X | X | X |
+
+---
+### Date: 2025-10-18 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) | X  | X | 스케줄 정리 | X | X |
+| Today(할 일) | design document backend부분 작성, bakend - db 구현 | ai 프론트에 연결 | backend diagram/ai api 위키에 정리 | design document frontend부분 작성, dailywrite 메모삭제 기능 수정 | PR 검토 후 merge |
+| Blockers |X | X | X | X | X |
