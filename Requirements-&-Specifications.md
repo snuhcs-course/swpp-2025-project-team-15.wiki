@@ -98,8 +98,8 @@ As a user who wants to keep a diary, I want to be notified to leave a note on a 
 
 ## UI Wireframe
 
-https://www.figma.com/design/iDBr6wTtiImdSut7xZM9zE/%EB%A1%9C
-<img alt="wireframe" src="https://github.com/user-attachments/assets/bfaa14c2-5db0-4f13-8cb6-d5b3849eefd0" />
+![ui wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/wireframe.png)
+
 
 ---
 Table of Contents
