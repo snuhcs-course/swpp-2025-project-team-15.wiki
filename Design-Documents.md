@@ -33,7 +33,11 @@ JWT: After a successful login, the Express server provides a JWT to the client, 
 ### 2.1.2 MVC Diagram
 <img width="800" height="400" alt="Image" src="https://github.com/user-attachments/assets/8c8c943b-56a0-4b12-a99f-19ba462cec84" />
 
-The above diagram is the MVC diagram. Our project follows MVC design pattern and we will request or respond JSON data from Android views to server models via API endpoints.
+Our project follows the MVC (Model–View–Controller) architecture.
+The View is the Android app, where users write diaries, add memos, and request AI feedback.
+The Controller manages RESTful API endpoints like /api/daily and /api/ai/comment, handling validation, authentication, and data flow between the app and the server.
+The Model includes a Database (users, diaries, memos, photos, AI comments) and an AI Module that analyzes text and generates feedback.
+All communication uses JSON over HTTPS, ensuring secure and efficient data exchange with a clear separation of roles for maintainability and scalability.
 ## 2.2. Class Diagrams and Data Models
 ### 2.2.1 Android Class Diagram
 Our project's architecture can be summarized as a structured system with three main roles: the View, the Controller, and the Model.
