@@ -11,7 +11,7 @@
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-level Architecture
-<img width="558" height="293" alt="Image" src="https://github.com/user-attachments/assets/426690da-5ffa-475d-a440-b0e760045424" />
+<img width="800" height="400" alt="Image" src="https://github.com/user-attachments/assets/426690da-5ffa-475d-a440-b0e760045424" />
 
   
 High-Level Architecture  
