@@ -191,6 +191,96 @@ RegisterationActivity | onFailure (Callback) | call: Call<SignupResponse>, t: Th
 UserStatus | getUserId | None | String | Returns a hardcoded user ID string ("user").
 
 ### 2.3.2 Backend
+# 🧩 Implementation Details — Backend (Node.js + Express)
+
+## **1. AuthController**
+> Handles user authentication and registration.
+
+- **`login(req, res)`**  
+  Validates user credentials with **bcrypt**, generates a **JWT** token upon success, and returns user info with the token.  
+
+- **`signup(req, res)`**  
+  Encrypts the user password, stores user data into the **users** table, and prevents duplicate email or nickname registration.  
+
+---
+
+## **2. DailyController**
+> Manages diary creation, retrieval, and updates.
+
+- **`getDaily(req, res)`**  
+  Fetches diary data, memos, photos, and AI comments for a given date by joining multiple tables.  
+
+- **`postDaily(req, res)`**  
+  Receives diary content from the client, saves it to the database, and triggers AI comment generation asynchronously.  
+
+- **`updateDaily(req, res)`**  
+  Updates an existing diary entry or modifies linked memos and photos.  
+
+---
+
+## **3. MemoController**
+> Handles creation and management of memos linked to diary entries.
+
+- **`addMemo(req, res)`**  
+  Adds a new memo linked to a diary entry (`entry_id` as FK).  
+
+- **`updateMemo(req, res)`**  
+  Updates memo content and position.  
+
+- **`deleteMemo(req, res)`**  
+  Deletes a memo by ID.  
+
+---
+
+## **4. AIController**
+> Connects to OpenAI API for feedback and sentiment generation.
+
+- **`generateComment(req, res)`**  
+  Sends diary text to **OpenAI API**, generates feedback, and stores it in the `ai_comments` table.  
+
+- **`analyzeEmotion(text)`**  
+  Performs basic sentiment scoring for emotion tagging.  
+
+---
+
+## **5. DiaryModel**
+> Interacts directly with the MySQL database for diary-related queries.
+
+- **`getDiaryByDate(date, userId)`**  
+  Returns diary, memos, photos, and AI comment for the specified date.  
+
+- **`saveDiary(entryData)`**  
+  Inserts a new diary record and returns the entry ID.  
+
+- **`updateDiary(entryData)`**  
+  Updates existing diary data.  
+
+---
+
+## **6. AIModel**
+> Provides abstraction layer for AI communication.
+
+- **`generateFeedback(text)`**  
+  Sends diary text to the OpenAI API via `axios` and parses the result.  
+
+- **`analyzeEmotion(text)`**  
+  Detects emotional tone (e.g., happy, sad, calm) using LLM output.  
+
+---
+
+## **7. DB Connection (pool.js)**
+> Configures and exports the MySQL connection pool.
+
+- **`pool.query(sql, params)`**  
+  Executes parameterized queries for safe and efficient database access.  
+
+---
+
+## **🧠 Notes**
+- Each controller is mapped to an Express route (e.g., `/api/auth`, `/api/daily`, `/api/ai`).  
+- All responses are in **JSON** format.  
+- Sensitive data (API keys, JWT secrets) are managed through environment variables (`.env`).  
+- The structure ensures modular, testable, and maintainable code.  
 
 ### 2.3.3 API Endpoints — Daily Entry & AI Service
 ## 💾 DB: Daily Entry
