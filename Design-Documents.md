@@ -6,13 +6,14 @@
 | 1.0 | 2025-10-04 | initial |
 | 1.1 | 2025-10-07 | added backend/ai api |
 | 1.2 | 2025-10-19 | added class diagram and frontend implementation details |
+| 1.3 | 2025-10-19 | updated backend class diagram and api list |
 
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-level Architecture
-<img width="1000" height="500" alt="스크린샷 2025-10-05 035256" src="https://github.com/user-attachments/assets/3be9c4d8-60b5-4f9c-8e16-4c0fdf710d69" />
-
-High-Level Architecture
+![high level architecture](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/high_level_architecture.png)
+  
+High-Level Architecture  
 Our project consists of a frontend and a backend.
 
 The frontend is an Android application developed in Kotlin. It uses the Retrofit library for all HTTP communication with the backend API server. This part of the application is responsible for the user interface and all user-facing logic.
@@ -45,13 +46,31 @@ Data and business logic are kept independent from the user interface. Data model
 3. The Role of Adapters
 Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a list of data models and convert them into a format that can be efficiently displayed by UI components like RecyclerView. This approach allows for a clean separation of concerns, ensuring that the UI can be updated efficiently without needing to manage the data directly, leading to a more robust and maintainable architecture.
 
-<img width="1050" height="586" alt="android frontend diagram" src="https://github.com/user-attachments/assets/d481d3e0-8180-40e2-a387-531a7c200124" />
+#### login_registerationActivity
+
+![frontend class diagram-login_registerationActivity](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/frontend_diagram-login_registerationActivity.png)
+
+#### calendarActivity
+
+![frontend class diagram-calendarActivity](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/frontend_diagram-calendarActivity.png)
+
+#### DailyReadActivity
+
+![frontend class diagram-DailyReadActivity](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/frontend_diagram-DailyReadActivity.png)
+
+#### DailySumActivity
+
+![frontend class diagram-DailySumActivity](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/frontend_diagram-DailySumActivity.png)
+
+#### DailyWriteActivity
+
+![frontend class diagram-DailyWriteActivity](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/frontend_diagram-DailyWriteActivity.png)
 
 ### 2.2.2 Backend Class Diagram
-<img width="1050" height="600" alt="android frontend diagram (1)" src="https://github.com/user-attachments/assets/5c8356f3-1b75-41f4-a864-33b083d498ac" />
+![backend class diagram](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/backend_diagram.png)
 
 ### 2.2.3 DB Model
-<img width="791" height="1044" alt="Image" src="https://github.com/user-attachments/assets/5b0854ea-ce7b-4642-82b4-a763d4bafc48" />
+![db diagram](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/db_diagram.png)
 
 ## 2.3. Implementation Details
 ### 2.3.1 Frontend
