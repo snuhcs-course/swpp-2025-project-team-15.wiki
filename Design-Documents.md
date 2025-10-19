@@ -338,10 +338,104 @@ UserStatus | getUserId | None | String | Returns a hardcoded user ID string ("us
 <details>
 <summary>📄 POST /api/ai/merge</summary>
 
+- Request
+1. merge to memo
+
+```json
+{
+    "memos": [
+        {"id": 1, "content": "아침으로 빵을 먹었다.", "order": 1},
+        {"id": 3, "content": "저녁을 가족과 먹었다.", "order": 2},
+        {"id": 2, "content": "점심은 친구와 맛있게 먹었다.", "order": 3}
+    ],
+    "end_flag": false
+}
+```
+2. merge to diary
+
+```json
+{
+    "memos": [
+        {"id": 1, "content": "아침으로 빵을 먹었다.", "order": 1},
+        {"id": 3, "content": "저녁을 가족과 먹었다.", "order": 2},
+        {"id": 2, "content": "점심은 친구와 맛있게 먹었다.", "order": 3}
+    ],
+    "end_flag": true
+}
+```
+
+- Response
+1. merge to memo
+
+```json
+{
+    "success": true,
+    "merged_content": {
+        "merged_content": "오늘은 차분하게 흘러간 하루였다. 아침으로 빵을 먹으며 하루를 시작했고, 저녁은 가족과 함께 보내며 따뜻한 시간을 보냈다. 점심은 친구와 맛있게 먹었다. 이렇게 작은 순간들이 모여 오늘을 완성했다."
+    }
+}
+```
+
+2. merge to diary
+
+```json
+{
+    "success": true,
+    "result": {
+        "ai_comment": "일상의 소소한 행복을 느끼며 가족과 친구와의 시간을 즐겼다.",
+        "analysis": {
+            "emotion_score": 0.6,
+            "keywords": [
+                "아침 빵",
+                "가족과 저녁",
+                "친구와 점심",
+                "일상 기록"
+            ]
+        },
+        "diary": "오늘의 하루를 기록한다. 아침으로 빵을 먹었다. 저녁은 가족과 함께 보냈다. 점심은 친구와 맛있게 먹었다.",
+        "entry_date": null,
+        "icon": "📖",
+        "user_id": null
+    }
+}
+```
+
 </details>
 
 <details>
 <summary>📄 POST /api/ai/analyze</summary>
+
+- Request  
+
+```json
+{
+    "diary":"오늘은 산책하면서 생각이 많았던 하루였다."
+}
+```
+
+- Responce  
+
+```json
+{
+    "success": true,
+    "result": {
+        "ai_comment": "산책 속에서 생각이 많았지만 차분한 자아성찰로 마무리된 하루였습니다.",
+        "analysis": {
+            "emotion_score": 0,
+            "keywords": [
+                "산책",
+                "생각",
+                "사유",
+                "자아성찰"
+            ]
+        },
+        "diary": "오늘은 산책하면서 생각이 많았던 하루였다.",
+        "entry_date": null,
+        "icon": "🤔",
+        "user_id": null
+    }
+}
+```
 
 </details>
 
@@ -367,6 +461,32 @@ UserStatus | getUserId | None | String | Returns a hardcoded user ID string ("us
 
 <details>
 <summary>📄 POST /api/ai/stt/memo</summary>
+
+- Request
+
+```json
+{
+    "content_type": "multipart/form-data",
+    "form_fields": {
+      "audio": {
+        "type": "file",
+        "format": ".wav",
+        "required": true,
+        "description": "Audio file containing user's voice memo."
+      }
+    }
+  }
+```
+
+- Response
+
+```json
+{
+    "success": true,
+    "transcribed_text": "테스트 음성입니다."
+}
+```
+
 
 </details>
 
