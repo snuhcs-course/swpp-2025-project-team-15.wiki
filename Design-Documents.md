@@ -11,7 +11,8 @@
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-level Architecture
-![high level architecture](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/high_level_architecture.png)
+<img width="558" height="293" alt="Image" src="https://github.com/user-attachments/assets/426690da-5ffa-475d-a440-b0e760045424" />
+
   
 High-Level Architecture  
 Our project consists of a frontend and a backend.
