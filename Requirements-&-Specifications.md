@@ -4,6 +4,7 @@
 |---|---|---|
 | 1.0 | 2025-10-04 | initial |
 | 1.1 | 2025-10-05 | added Competitive Landscape and Functional/Nonfunctional requirements |
+| 1.2 | 2025-10-19 | added user story(5) and updated Competitive Landscape |
 
 
 ## Project abstract
@@ -87,6 +88,15 @@ As a user who wants to keep a diary, I want to be notified to leave a note on a 
 | The AI has learned the user's past diary entries and recording habits. | The appropriate time arrives to encourage journaling, or the AI determines a specific situation requires a memo. | The system sends a timely reminder notification to the mobile device. |
 | A reminder notification has been sent to the user. | The user immediately accesses the app via the notification to enter a memo. | The app saves the memo and helps the user maintain a consistent recording habit. |
 
+5. Active Reflection through Manual Memo Organization  
+As a user who wants to actively reflect on my day, I want to be able to drag and drop my memos to both reorder and merge them into partial diary drafts. That way, I can review and structure my thoughts before the AI completes the final diary.
+  
+| Given | When | Then |
+|---|---|---|
+| Multiple memos for the same date are given. | The user drags one memo onto another. | The two memos are merged into an intermediate (partial) diary, allowing the user to actively reflect on their day through this action. |
+| Multiple memos for the same date are given. | The user drags one memo above or below another to change the order. | The generation order of the diary is updated accordingly, reflecting the user’s intended sequence of events. |
+
+
 ---
 
 ## Nonfunctional Requirements
@@ -99,26 +109,3 @@ As a user who wants to keep a diary, I want to be notified to leave a note on a 
 ## UI Wireframe
 
 ![ui wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/wireframe.png)
-
-
----
-Table of Contents
-1. Document Revision History
-2. Project Abstract
-3. Customer
-4. Competitive Landscape
-5. Functional Requirements
-
-5.1 Use Cases
-
-5.2 User Stories
-
-5.3 User Acceptance Test
-
-6. Non-functional Requirements
-
-7. User Interface Requirements (Wireframe)
-
-7.1 Workflow
-
-7.2 Views
