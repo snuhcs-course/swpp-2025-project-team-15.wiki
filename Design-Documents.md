@@ -194,93 +194,85 @@ UserStatus | getUserId | None | String | Returns a hardcoded user ID string ("us
 # 🧩 Implementation Details — Backend (Node.js + Express)
 
 ## **1. AuthController**
-> Handles user authentication and registration.
+> Handles user authentication (login & signup).
 
 - **`login(req, res)`**  
-  Validates user credentials with **bcrypt**, generates a **JWT** token upon success, and returns user info with the token.  
+  Validates email and password, queries the `users` table, compares hashed password using **bcrypt**, and returns a **JWT** token with user info.  
 
 - **`signup(req, res)`**  
-  Encrypts the user password, stores user data into the **users** table, and prevents duplicate email or nickname registration.  
+  Checks for duplicate email, hashes the password, inserts a new user into the `users` table, and returns a success response.  
 
 ---
 
 ## **2. DailyController**
-> Manages diary creation, retrieval, and updates.
+> Manages CRUD operations for daily diary entries.
 
-- **`getDaily(req, res)`**  
-  Fetches diary data, memos, photos, and AI comments for a given date by joining multiple tables.  
+- **`getDailyEntry(req, res)`**  
+  Retrieves diary data, memos, photos, and AI comments for a given date.  
+  Supports `include` and `exclude` filters for selective fields.  
 
-- **`postDaily(req, res)`**  
-  Receives diary content from the client, saves it to the database, and triggers AI comment generation asynchronously.  
+- **`createDailyEntry(req, res)`**  
+  Inserts a new record into the `daily_entries` table if it doesn’t already exist for the date.  
 
-- **`updateDaily(req, res)`**  
-  Updates an existing diary entry or modifies linked memos and photos.  
+- **`updateDailyEntry(req, res)`**  
+  Updates fields (`icon_name`, `diary`, `ai_comment`) for an existing diary entry.  
+
+- **`deleteDailyEntry(req, res)`**  
+  Deletes a diary entry and its linked memos and photos from all tables.  
 
 ---
 
-## **3. MemoController**
-> Handles creation and management of memos linked to diary entries.
+## **3. MemosController**
+> Handles memo creation, editing, deletion, and reordering.
 
-- **`addMemo(req, res)`**  
-  Adds a new memo linked to a diary entry (`entry_id` as FK).  
+- **`createMemo(req, res)`**  
+  Inserts a new memo linked to a `daily_entry` via foreign key.  
 
 - **`updateMemo(req, res)`**  
-  Updates memo content and position.  
+  Updates memo fields such as content, time, or order.  
 
 - **`deleteMemo(req, res)`**  
-  Deletes a memo by ID.  
+  Deletes a memo from the `memos` table by `inner_id`.  
+
+- **`reorderMemos(req, res)`**  
+  Reorders memos by updating the `order` field based on the client’s order map.  
 
 ---
 
-## **4. AIController**
-> Connects to OpenAI API for feedback and sentiment generation.
+## **4. PhotosController**
+> Manages photo creation, deletion, and reordering for diary entries.
 
-- **`generateComment(req, res)`**  
-  Sends diary text to **OpenAI API**, generates feedback, and stores it in the `ai_comments` table.  
+- **`createPhoto(req, res)`**  
+  Inserts a base64-encoded photo into the `photos` table linked to a diary entry.  
 
-- **`analyzeEmotion(text)`**  
-  Performs basic sentiment scoring for emotion tagging.  
+- **`deletePhoto(req, res)`**  
+  Deletes a photo record from the `photos` table using `inner_id`.  
 
----
-
-## **5. DiaryModel**
-> Interacts directly with the MySQL database for diary-related queries.
-
-- **`getDiaryByDate(date, userId)`**  
-  Returns diary, memos, photos, and AI comment for the specified date.  
-
-- **`saveDiary(entryData)`**  
-  Inserts a new diary record and returns the entry ID.  
-
-- **`updateDiary(entryData)`**  
-  Updates existing diary data.  
+- **`reorderPhotos(req, res)`**  
+  Updates photo order numbers for consistent display.  
 
 ---
 
-## **6. AIModel**
-> Provides abstraction layer for AI communication.
+## **5. DB Connection (db/db.js)**
+> Handles MySQL connection pooling and query execution.
 
-- **`generateFeedback(text)`**  
-  Sends diary text to the OpenAI API via `axios` and parses the result.  
-
-- **`analyzeEmotion(text)`**  
-  Detects emotional tone (e.g., happy, sad, calm) using LLM output.  
-
----
-
-## **7. DB Connection (pool.js)**
-> Configures and exports the MySQL connection pool.
+- **`mysql.createPool()`**  
+  Creates a shared connection pool for efficient DB access.  
 
 - **`pool.query(sql, params)`**  
-  Executes parameterized queries for safe and efficient database access.  
+  Executes parameterized queries to prevent SQL injection.  
+
+- **`connection.release()`**  
+  Ensures DB connections are properly returned to the pool after each query.  
 
 ---
 
 ## **🧠 Notes**
-- Each controller is mapped to an Express route (e.g., `/api/auth`, `/api/daily`, `/api/ai`).  
-- All responses are in **JSON** format.  
-- Sensitive data (API keys, JWT secrets) are managed through environment variables (`.env`).  
-- The structure ensures modular, testable, and maintainable code.  
+- Each controller is mapped to routes via the main router (e.g., `/api/auth`, `/api/db/daily`, `/api/db/memos`, `/api/db/photos`).  
+- All responses follow **JSON** format for consistent client communication.  
+- Environment variables (`.env`) store sensitive data such as DB credentials and JWT secrets.  
+- This structure ensures modular, maintainable, and scalable backend design.  
+
 
 ### 2.3.3 API Endpoints — Daily Entry & AI Service
 ## 💾 DB: Daily Entry
