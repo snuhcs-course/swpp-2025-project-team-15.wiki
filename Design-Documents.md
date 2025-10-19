@@ -31,7 +31,7 @@ Express (Node.js) ↔ MySQL: The Express server accesses the MySQL database to p
 
 JWT: After a successful login, the Express server provides a JWT to the client, which is then used to authenticate subsequent API requests.
 ### 2.1.2 MVC Diagram
-<img width="1000" height="500" alt="스크린샷 2025-10-05 042929" src="https://github.com/user-attachments/assets/1871c39e-85c4-4b24-83fe-2db9821bd817" />
+<img width="800" height="400" alt="Image" src="https://github.com/user-attachments/assets/8c8c943b-56a0-4b12-a99f-19ba462cec84" />
 
 The above diagram is the MVC diagram. Our project follows MVC design pattern and we will request or respond JSON data from Android views to server models via API endpoints.
 ## 2.2. Class Diagrams and Data Models
