@@ -222,3 +222,11 @@
 | Yesterday(한 일) | X  | X | 스케줄 정리 | X | X |
 | Today(할 일) | design document backend부분 작성, bakend - db 구현 | ai 프론트에 연결 | backend diagram/ai api 위키에 정리 | design document frontend부분 작성, dailywrite 메모삭제 기능 수정 | PR 검토 후 merge |
 | Blockers |X | X | X | X | X |
+
+---
+### Date: 2025-10-18 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) | X  | Skip 기능 구현 | 주/월별 일기 분석 구현 | X | X |
+| Today(할 일) | db api 연결 | 통계 ui 제작 | 이미지 분석 구현 | 통계 위젯 구현 | 음성 입력 구현 |
+| Blockers |X | X | X | X | X |
