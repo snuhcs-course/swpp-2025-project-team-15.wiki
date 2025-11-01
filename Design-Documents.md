@@ -526,7 +526,8 @@ testImplementation("io.mockk:mockk:1.13.12")
 testImplementation("io.mockk:mockk-agent:1.13.11")                   
 testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
 testImplementation("com.google.code.gson:gson:2.9.0")                
-testImplementation(libs.junit)                                       
+testImplementation(libs.junit)                                 
+testImplementation("org.jetbrains.kotlin:kotlin-test:2.0.21")
 ```
   - Add gradle dependencies as below for instrumented test.
 ```
