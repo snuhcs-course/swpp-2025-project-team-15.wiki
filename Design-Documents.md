@@ -630,8 +630,23 @@ testImplementation("io.mockk:mockk-agent:1.13.11")
 testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
 testImplementation("com.google.code.gson:gson:2.9.0")                
 testImplementation(libs.junit)                                       
-
 ```
+Add gradle dependencies as below for instrumented test.
+```
+androidTestImplementation(libs.androidx.junit)                       
+androidTestImplementation(libs.androidx.espresso.core)               
+androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
+androidTestImplementation("androidx.test.espresso:espresso-intents:3.6.1")
+androidTestImplementation("androidx.test.espresso:espresso-contrib:3.6.1")
+androidTestImplementation(platform(libs.androidx.compose.bom))
+androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+```
+Add gradle dependencies as below for debug/test utility.
+```
+debugImplementation(libs.androidx.compose.ui.tooling)
+debugImplementation(libs.androidx.compose.ui.test.manifest)
+```
+
 ### 3.1.2 Backend Testing (FastAPI)
 ## 3.2 Acceptance Testing
 # ✅ User Acceptance Testing Plan
