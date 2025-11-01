@@ -619,3 +619,13 @@ Frontend focuses on UI and Backend focuses on main logics
 ### 3.1.1 Frontend Testing
 ### 3.1.2 Backend Testing (FastAPI)
 ## 3.2 Acceptance Testing
+# ✅ User Acceptance Testing Plan
+
+| No. | User Story | Expected Behavior | Acceptance Criteria |
+|:---:|-------------|------------------|---------------------|
+| **1** | The user can create a new memo by entering content and pressing the **“Submit”** button. | When the user inputs text and taps the “Submit” button, a new memo is successfully created and displayed in the memo list. | A new memo item appears in the list immediately after submission. |
+| **2** | The user can view the written memos again in **“Read Mode.”** | When the user navigates to Read Mode, previously saved memos are displayed correctly with accurate content. | All saved memos are visible in Read Mode without missing data. |
+| **3** | The user can **merge memos by dragging** them together. | When one memo is dragged onto another, both are combined into a single merged memo. | A merged memo replaces the two selected memos and contains combined content. |
+| **4** | The user can convert a **photo into a memo** by pressing the **photo input button.** | When the user selects a photo, the app extracts its text or content and creates a memo automatically. | The photo’s text is successfully recognized and added as a memo entry. |
+| **5** | The user can create a memo through **voice input** by pressing the **microphone button.** | When the user speaks after pressing the microphone button, the speech is converted into text and saved as a memo. | The memo text matches the spoken input accurately. |
+
