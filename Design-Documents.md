@@ -82,119 +82,8 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
 ![db diagram](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/db_diagram.png)
 
 ## 2.3. Implementation Details
-### 2.3.1 Frontend
-| Class | Method | Parameters | return | Descroption |
-|---|---|---|---|----------|
-SessionManager | init | context: Context | Unit | Initializes the SharedPreferences and loads the Android KeyStore instance. Generates a new secret key (KEY_ALIAS) if one does not already exist in the KeyStore.
-SessionManager | generateSecretKey | None | Unit | Creates a new 256-bit AES key and saves it to the Android KeyStore under KEY_ALIAS. Configures the key with GCM block mode for encryption purposes.
-SessionManager | getSecretKey | None | SecretKey | Retrieves the stored SecretKey from the Android KeyStore using KEY_ALIAS.
-SessionManager | saveSession | userId: Int, token: String | Unit | Encrypts the authentication token using the secret key and AES/GCM. Stores the user ID, the encrypted token (Base64), and the Initialization Vector (IV/Base64) into SharedPreferences.
-SessionManager | getToken | None | String? | Retrieves the encrypted token and IV from SharedPreferences. Decrypts the token using the secret key and the IV/GCM spec. Returns the decrypted token as a String or null if retrieval/decryption fails.
-SessionManager | getUserId | None | Int | Retrieves the non-encrypted user ID from SharedPreferences. Returns -1 if the ID is not found.
-SessionManager | isLoggedIn | None | Boolean | Checks the login status by attempting to successfully retrieve and decrypt the stored auth token using getToken().
-SessionManager | clearSession | None | Unit | Clears all stored session data (user ID, encrypted token, and IV) from SharedPreferences, effectively logging the user out.
-DateCell | Constructor | day: Int, isCurrentMonth: Boolean, dateString: String | N/A | Represents a single cell on the calendar grid, storing the day number, a flag indicating if it belongs to the current month, and its full date string (e.g., "YYYY-MM-DD").
-MonthData | Constructor | year: Int, month: Int, days: List<DateCell> | N/A | Represents the data for one entire month, including the year, month number, and a list of all DateCell objects for the grid display (including surrounding days).
-CalendarLanguage | N/A (Enum Constant) | N/A | N/A | Defines the language used for displaying calendar elements, such as day names (e.g., 'KOREAN', 'ENGLISH').
-N/A | getMonthData | year: Int, month: Int | MonthData | Calculates and returns the full data structure for a calendar month. This includes DateCell list padding with days from the previous and next months to ensure a complete calendar grid (35 or 42 cells), calculating the start day of the week based on Sunday being the first day.
-DayAdapter | getItemCount | None | Int | Returns the total number of days/cells in the list to be displayed in the calendar grid.
-DayAdapter | onCreateViewHolder | parent: ViewGroup, viewType: Int | DayViewHolder | Inflates the layout for a single calendar day cell (R.layout.item_day_cell) and creates a DayViewHolder instance.
-DayAdapter | onBindViewHolder | holder: DayViewHolder, position: Int | Unit | Binds the data of a specific DateCell object at the given position to the corresponding DayViewHolder.
-DayViewHolder | Constructor | itemView: View | N/A | Initializes the view holder by finding and referencing the internal TextViews for the date circle, day number, and emoji.
-DayViewHolder | bind | cell: DateCell, activity: CalendarActivity | Unit | Binds the data to the cell's views and sets up its visual styles based on the date, day of the week, and events. Handles styling for: today's date, weekend colors (Red/Blue), current/other month visibility, and clickable events.
-MonthAdapter | getItemCount | None | Int | Returns a very large integer (Int.MAX_VALUE) to enable infinite scrolling for the calendar months.
-MonthAdapter | onCreateViewHolder | parent: ViewGroup, viewType: Int | MonthViewHolder | Inflates the layout for a single month's grid container (R.layout.item_month_grid) and creates a MonthViewHolder instance.
-MonthAdapter | onBindViewHolder | holder: MonthViewHolder, position: Int | Unit | Calculates the target month by offsetting the current month (baseYearMonth) based on the scroll position. Retrieves the full calendar data for that month using getMonthData and binds it to the view holder.
-MonthViewHolder | Constructor | itemView: View | N/A | Initializes the view holder by finding and referencing the internal RecyclerView (rv_day_grid) that will hold the days.
-MonthViewHolder | bind | monthData: MonthData, activity: CalendarActivity | Unit | Configures the month grid: sets the GridLayoutManager to 7 columns (for days of the week) and attaches the DayAdapter with the prepared MonthData.days list.
-DiaryRepository | getDiary | date: String | String? | Retrieves the diary entry associated with the given date string (e.g., "YYYY-MM-DD") from the in-memory map. Returns the diary text or null if no entry is found.
-DiaryRepository | saveDiary | date: String, text: String | Unit | Saves the provided diary text to the in-memory map, using the date string as the unique key. Overwrites any existing entry for that date.
-MemoAdapter | onCreateViewHolder | parent: ViewGroup, viewType: Int | MemoViewHolder | Inflates the item layout (R.layout.item_memo) and returns a new MemoViewHolder instance.
-MemoAdapter | onBindViewHolder | holder: MemoViewHolder, position: Int | Unit | Binds the data of the memo at the given position to the ViewHolder's TextViews and sets up the item click listener.
-MemoAdapter | setOnItemClickListener | listener: OnItemClickListener | Unit | Sets the custom listener interface to handle item click events from the Activity/Fragment.
-MemoAdapter | moveItem | fromPosition: Int, toPosition: Int | Unit | Temporarily updates the list order in memory based on a drag-and-drop action and submits the new list to ListAdapter for UI update.
-MemoViewHolder | Constructor | view: View | N/A | Initializes the view holder by finding the TextView elements for the memo content and timestamp within the item view.
-MemoDiffCallback | areItemsTheSame | oldItem: Memo, newItem: Memo | Boolean | Used by DiffUtil to check if two items represent the same object (compares item IDs).
-MemoDiffCallback | areContentsTheSame | oldItem: Memo, newItem: Memo | Boolean | Used by DiffUtil to check if the data content of two items is the same (compares entire object contents).
-MemoDao | insert | memo: Memo | suspend Unit | Inserts a new memo into the database.
-MemoDao | getMemosForDate | date: String | Flow<List<Memo>> | Retrieves all memos for a specific date, ordered by the memo_order field for drag-and-drop functionality. The result is returned as a Kotlin Flow for real-time updates.
-MemoDao | update | memo: Memo | suspend Unit | Updates a single existing memo entry in the database.
-MemoDao | updateAll | memos: List<Memo> | suspend Unit | Updates the order or content of multiple memos in a single transaction (used for persisting drag-and-drop order changes).
-MemoDao | delete | memo: Memo | suspend Unit | Deletes a specific memo entry from the database.
-MemoDatabase | memoDao | None | MemoDao | Returns the Data Access Object (DAO) instance for performing database operations on the Memo entity.
-MemoDatabase | getDatabase | context: Context | MemoDatabase | Retrieves the singleton instance of the database. If the instance does not exist, it creates and initializes the Room database with the name "memo_database", handling schema changes via destructive migration.
-MemoDragAndDropCallback | getMovementFlags | recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder | Int | Defines the allowed drag directions (UP, DOWN, LEFT, RIGHT) and disables swipe functionality by setting swipe flags to 0.
-MemoDragAndDropCallback | onMove | recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder, target: RecyclerView.ViewHolder | Boolean | Handles item movement during drag. Updates the adapter's internal list order (adapter.moveItem), notifies the ViewModel about the change (onMove callback), and returns true to confirm movement.
-MemoDragAndDropCallback | onSwiped | viewHolder: RecyclerView.ViewHolder, direction: Int | Unit | Handles item swipe gesture. Calls the onDelete callback to execute the deletion logic in the ViewModel/Activity.
-MemoDragAndDropCallback | onSelectedChanged | viewHolder: RecyclerView.ViewHolder?, actionState: Int | Unit | Tracks the state of the drag interaction. Calls onDragStart when dragging begins (ACTION_STATE_DRAG) to show the trash area, and calls onDragEnd when the drag stops (ACTION_STATE_IDLE) to finalize the action and restore item visibility.
-MemoDragAndDropCallback | clearView | recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder | Unit | Restores the visual properties of the item view (alpha) after the drag interaction has ended, ensuring it returns to a normal state for recycling.
-MemoDragAndDropCallback | onChildDraw | c: Canvas, recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder, dX: Float, dY: Float, actionState: Int, isCurrentlyActive: Boolean | Unit | Customizes how the item view is drawn while dragging. Updates translationX and translationY to move the view visually with the finger, ensuring smooth motion.
-MemoMergeAdapter | getItemId | position: Int | Long | Generates a stable unique ID for the item at the given position, using the memo's timestamp hash code.
-MemoMergeAdapter | onCreateViewHolder | parent: ViewGroup, viewType: Int | VH | Inflates the memo item layout and creates a new VH (ViewHolder) instance.
-MemoMergeAdapter | onBindViewHolder | holder: VH, position: Int | Unit | Binds data to the ViewHolder and sets up two main listeners: OnLongClickListener to initiate drag, and OnDragListener to handle drag events (drop/merge).
-MemoMergeAdapter | setOnLongClickListener | v: View | Boolean | Initiates the drag-and-drop process, placing the source index (fromIndex) into localState. Changes the view's opacity and returns true to signal a successful drag start.
-MemoMergeAdapter | setOnDragListener | view: View, event: DragEvent | Boolean | Handles drag events. Expands/shrinks the target view scale on ENTERED/EXITED. Executes mergeByIndex on ACTION_DROP using the indices from localState and the target position.
-MemoMergeAdapter | getItemCount | None | Int | Returns the total number of memos in the internal list.
-MemoMergeAdapter | mergeByIndex | fromIndex: Int, toIndex: Int | Unit | Performs the memo merging logic: concatenates the content of the source and target memos, updates the target memo's content in the list, removes the source memo, and records the operation for undo.
-MemoMergeAdapter | undoLastMerge | None | Boolean | Undoes the last merge operation. Pops the MergeRecord from undoStack, restores the target memo's content, and re-inserts the source memo at its original position. Returns true on successful undo, false otherwise.
-VH | Constructor | itemView: View | N/A | Initializes the ViewHolder, linking the content and timestamp TextViews.
-VH | bind | m: Memo | Unit | Sets the text content and timestamp onto the ViewHolder's TextViews.
-MemoRepository | insert | memo: Memo | suspend Unit | Inserts a new memo into the database by calling the corresponding DAO method.
-MemoRepository | getMemosForDate | date: String | Flow<List<Memo>> | Retrieves all memos for the specified date, ordered by the stored position. Returns a Flow for reactive updates to the UI.
-MemoRepository | update | memo: Memo | suspend Unit | Updates the content of a single existing memo in the database.
-MemoRepository | updateAll | memos: List<Memo> | suspend Unit | Updates multiple memo entries simultaneously (typically used to persist changes in the drag-and-drop order).
-MemoRepository | delete | memo: Memo | suspend Unit | Deletes a specific memo entry from the database.
-MemoViewModel | getMemosForDate | date: String | LiveData<List<Memo>> | Retrieves the list of memos for the specified date from the repository, converts the reactive Flow stream to a lifecycle-aware LiveData object for UI observation.
-MemoViewModel | insert | memo: Memo | Unit | Starts a coroutine to insert a new memo into the database via the repository.
-MemoViewModel | update | memo: Memo | Unit | Starts a coroutine to update an existing memo's content in the database.
-MemoViewModel | updateAll | memos: List<Memo> | Unit | Starts a coroutine to update multiple memos simultaneously, typically used to persist changes to the order field after drag-and-drop.
-MemoViewModel | delete | memo: Memo | Unit | Starts a coroutine to delete a specific memo from the database.
-MemoViewModelFactory | create | modelClass: Class<T> | T | Factory method required to instantiate the MemoViewModel with the necessary dependency (MemoRepository). Throws an exception if the provided model class is incorrect.
-AuthApiService | login | request: LoginRequest | Call<LoginResponse> | Sends a POST request to the /api/login endpoint. It serializes the LoginRequest object into JSON for the request body and expects a LoginResponse upon successful completion.
-AuthApiService | signup | request: SignupRequest | Call<SignupResponse> | Sends a POST request to the /api/signup endpoint. It serializes the SignupRequest object into JSON for the request body and expects a SignupResponse upon successful completion.
-CalendarActivity | onCreate | savedInstanceState: Bundle? | Unit | Initializes the activity, sets the content view, initializes the ThreeTenABP library, finds all necessary views (ViewPager, TextViews, Buttons), and calls setup methods to configure the calendar and listeners.
-CalendarActivity | setStatisticBtnListener | None | Unit | Sets an OnClickListener on the statistics button (statistic_btn) to display a temporary toast message indicating future functionality.
-CalendarActivity | setNavigationBar | None | Unit | Sets up the click listeners for the bottom navigation bar buttons (btnCalendar, btnDaily, btnInfo). Handles navigation to other main screens like DailyWriteActivity.
-CalendarActivity | setCustomCalendar | None | Unit | Configures the infinite scrolling calendar: initializes the MonthAdapter, sets up the day-of-week header (handling language and color), sets the ViewPager2 to the starting position, and implements page change listeners for month switching.
-CalendarActivity | updateMonthYearTitle | position: Int | Unit | Calculates the target YearMonth based on the current ViewPager2 position offset. Formats and updates the tvMonthYear TextView with the correct month and year string, respecting the set currentLanguage.
-CalendarActivity | loadEventData | None | Unit | Loads mock event data (emojis) into the emojiMap for testing purposes. This function is marked for future replacement with a database query.
-CalendarActivity | getEventEmoji | dateString: String | String? | Retrieves the event emoji associated with a specific date string from the emojiMap. This function is called by the DayAdapter to decorate calendar cells.
-DailyReadActivity | onCreate | savedInstanceState: Bundle? | Unit | Initializes the activity, sets up view binding, calls methods to initialize the date, sets up click listeners, and updates the initial UI content.
-DailyReadActivity | initializeDate | None | Unit | Retrieves the date string passed via Intent. Attempts to parse it into the currentDate Calendar instance using the repository key format ("YYYY-MM-dd"). Defaults to the current system date if parsing fails or no date is provided.
-DailyReadActivity | setupClickListeners | None | Unit | Configures listeners for navigation (prev/next day), inline editing (editInplaceButton), saving (saveButton), and switching to the memo editing screen (editMemosButton).
-DailyReadActivity | changeDate | amount: Int | Unit | Modifies the currentDate by the given number of days (amount) and calls updateUI to refresh the view with the new date's content.
-DailyReadActivity | updateUI | None | Unit | Updates the TextView showing the date in display format ("MM-dd"). Retrieves the diary content for the current date from DiaryRepository and sets it on the diaryContentEditText.
-DailyReadActivity | toggleEditMode | isEditing: Boolean | Unit | Switches the UI between read-only mode (TextView visible) and editing mode (EditText visible). Handles copying content, setting focus, managing soft keyboard visibility, and switching between the Edit and Save buttons.
-DailyReadActivity | saveDiaryContent | None | Unit | Retrieves the text from the diaryContentEditText, formats the current date as the key, and saves the content to the DiaryRepository.
-DailyReadActivity | showKeyboard | view: View | Unit | Forces the soft input keyboard to appear and display over the specified View (typically an EditText).
-DailyReadActivity | hideKeyboard | view: View | Unit | Hides the soft input keyboard from the window of the specified View.
-DailySumActivity | onCreate | savedInstanceState: Bundle? | Unit | Initializes the activity, sets the content view, retrieves the date, and sets up click listeners for navigation (back/skip), the undo button, and the drag-merge adapter with temporary mock data.
-DailySumActivity | setupNavigationBar | None | Unit | Configures the click listeners for the bottom navigation buttons (btnCalendar, btnDaily, btnInfo) to handle navigation to the respective activities.
-DailyWriteActivity | onCreate | savedInstanceState: Bundle? | Unit | Initializes the activity, sets up edge-to-edge display, calls initViews, processes the incoming Intent via handleIntent, and sets up click listeners and the navigation bar.
-DailyWriteActivity | onNewIntent | intent: Intent | Unit | Overrides the method to handle new Intents (e.g., navigating to today's date) when the activity is already running, updating the internal date and memo list.
-DailyWriteActivity | initViews | None | Unit | Initializes all UI components, sets up the RecyclerView with LinearLayoutManager and MemoAdapter, defines item click listeners (for editing), and attaches ItemTouchHelper with MemoDragAndDropCallback for drag/swipe functionality.
-DailyWriteActivity | handleIntent | intent: Intent? | Unit | Retrieves the target date from the Intent (defaulting to today), updates the date TextView, and starts observing the memo list for that date from MemoViewModel to update the RecyclerView.
-DailyWriteActivity | showEditMemoDialog | memo: Memo | Unit | Displays an AlertDialog allowing the user to edit the content of an existing memo. Calls memoViewModel.update if the content is modified.
-DailyWriteActivity | setupClickListeners | None | Unit | Sets up listeners for readDiaryButton (navigates to DailyReadActivity) and sendIcon (saves new memo). When saving a memo, it creates a new Memo object with the current time and order, calls memoViewModel.insert, clears the input field, and hides the keyboard.
-DailyWriteActivity | setupNavigationBar | None | Unit | Configures the click listeners for the bottom navigation buttons (btnSum, btnCalendar, btnDaily, btnInfo) to handle navigation, including specific logic to navigate to today's date from a past/future date.
-DailyWriteActivity | onDragEnd | N/A (Callback Logic) | Unit | Logic embedded in initViews ItemTouchHelper callback. Executes when a drag interaction ends, updating the order field for all memos in the current list and persisting the changes via memoViewModel.updateAll.
-DailyWriteActivity | onDelete | position: Int (Callback Logic) | Unit | Logic embedded in initViews ItemTouchHelper callback. Executes when an item is swiped, retrieves the memo at that position, and calls memoViewModel.delete.
-LoginActivity | onCreate | savedInstanceState: Bundle? | Unit | Initializes the activity, sets up view binding using ActivityLoginBinding, applies edge-to-edge layout settings, and calls setupListeners to configure UI interactions.
-LoginActivity | setupListeners | None | Unit | Sets up click listeners for the main login button (loginButton), signup link (signupText), and skip link (skipText), initiating the respective actions or navigation.
-LoginActivity | handleLogin | None | Unit | Contains the core logic for user authentication. Validates input fields, creates a LoginRequest object, and sends an asynchronous login request to the server via Retrofit.
-LoginActivity | onResponse (Callback) | call: Call<LoginResponse>, response: Response<LoginResponse> | Unit | Handles the server's response to the login attempt. On success (HTTP 2xx and body success flag), it calls SessionManager.saveSession, displays a success toast, and navigates to CalendarActivity. On failure, it displays an appropriate error message.
-LoginActivity | onFailure (Callback) | call: Call<LoginResponse>, t: Throwable | Unit | Handles network errors or other failures that occur during the request process. Logs the error and displays a generic network error toast to the user.
-MainActivity | onCreate | savedInstanceState: Bundle? | Unit | The entry point of the application. It initializes the SessionManager and checks the user's login status. Navigates the user to either the CalendarActivity or the LoginActivity based on the result.
-MainActivity | MapsToCalendar | None | Unit | Creates an Intent to navigate to CalendarActivity. Calls finish() to remove the current activity from the back stack.
-MainActivity | MapsToLogin | None | Unit | Creates an Intent to navigate to LoginActivity. Calls finish() to remove the current activity from the back stack.
-RegisterationActivity | onCreate | savedInstanceState: Bundle? | Unit | Initializes the activity, sets up view binding using ActivityRegisterationBinding, applies edge-to-edge layout, and calls setupListeners to configure UI interactions.
-RegisterationActivity | setupListeners | None | Unit | Configures the click listener for the signup button (signupButton), directing the interaction flow to the handleSignup method.
-RegisterationActivity | handleSignup | None | Unit | Handles user signup. Validates nickname, email, and password inputs. Creates a SignupRequest and sends an asynchronous signup request to the API service using Retrofit.
-RegisterationActivity | onResponse (Callback) | call: Call<SignupResponse>, response: Response<SignupResponse> | Unit | Processes the server's response. On success, it displays a success toast and closes the activity. On failure (either API logic failure or HTTP error), it displays a detailed error toast to the user.
-RegisterationActivity | onFailure (Callback) | call: Call<SignupResponse>, t: Throwable | Unit | Handles network connectivity issues or other request failures. Displays a toast message indicating the network error.
-UserStatus | getUserId | None | String | Returns a hardcoded user ID string ("user").
 
-### 2.3.2 Backend
+### 2.3.1 Backend
 # 🧩 Implementation Details — Backend (Node.js + Express)
 
 ## **1. AuthController**
@@ -278,7 +167,7 @@ UserStatus | getUserId | None | String | Returns a hardcoded user ID string ("us
 - This structure ensures modular, maintainable, and scalable backend design.  
 
 
-### 2.3.3 API Endpoints — Daily Entry & AI Service
+### 2.3.2 API Endpoints — Daily Entry & AI Service
 ## 💾 DB: Daily Entry
 
 | Function | Description | Endpoint | Method |
