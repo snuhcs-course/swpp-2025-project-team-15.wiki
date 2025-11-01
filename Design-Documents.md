@@ -71,9 +71,9 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
 
 ![frontend class diagram-DailyWriteActivity](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/frontend_diagram-DailyWriteActivity.png)
 
-## StatisticsActivity
+#### StatisticsActivity
 
-![frontend class diagram-StatisticsActivity] (https://github.com/user-attachments/assets/be028026-a345-4caa-87bf-8d263f63f831)
+![frontend class diagram-StatisticsActivity](https://github.com/user-attachments/assets/be028026-a345-4caa-87bf-8d263f63f831)
 
 ### 2.2.2 Backend Class Diagram
 ![backend class diagram](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/backend_diagram.png)
