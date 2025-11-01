@@ -617,7 +617,11 @@ UserStatus | getUserId | None | String | Returns a hardcoded user ID string ("us
 ## 3.1 Development Testing
 The frontend handles the user interface, while the backend manages the core application logic.
 ### 3.1.1 Frontend Testing
-Add gradle dependencies as below for unit test.
+- Setup the Testing Environment:
+
+  - Use [Espresso](https://developer.android.com/training/testing/espresso?hl=ko) for UI testing.
+
+  - Add gradle dependencies as below for unit test.
 ```
 testImplementation("org.mockito:mockito-inline:5.2.0")              
 testImplementation("org.jetbrains.kotlin:kotlin-reflect")            
@@ -631,7 +635,7 @@ testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
 testImplementation("com.google.code.gson:gson:2.9.0")                
 testImplementation(libs.junit)                                       
 ```
-Add gradle dependencies as below for instrumented test.
+  - Add gradle dependencies as below for instrumented test.
 ```
 androidTestImplementation(libs.androidx.junit)                       
 androidTestImplementation(libs.androidx.espresso.core)               
@@ -641,11 +645,17 @@ androidTestImplementation("androidx.test.espresso:espresso-contrib:3.6.1")
 androidTestImplementation(platform(libs.androidx.compose.bom))
 androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 ```
-Add gradle dependencies as below for debug/test utility.
+  - Add gradle dependencies as below for debug/test utility.
 ```
 debugImplementation(libs.androidx.compose.ui.tooling)
 debugImplementation(libs.androidx.compose.ui.test.manifest)
 ```
+| Component | Framework | Coverage Goal |
+|------------|------------|----------------|
+| Repository | JUnit + MockK |  |
+| ViewModel |  |  |
+| View |  |  |
+
 
 ### 3.1.2 Backend Testing (FastAPI)
 ## 3.2 Acceptance Testing
