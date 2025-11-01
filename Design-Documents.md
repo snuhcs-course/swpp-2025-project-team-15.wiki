@@ -61,7 +61,7 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
 
 #### DailyReadActivity
 
-![frontend class diagram-DailyReadActivity](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/frontend_diagram-DailyReadActivity.png)
+[![alt](url)](https://github.com/user-attachments/assets/f7562c40-3302-4eff-a479-9b0bec6db850)
 
 #### DailySumActivity
 
