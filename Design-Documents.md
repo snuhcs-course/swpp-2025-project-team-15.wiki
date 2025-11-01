@@ -615,8 +615,23 @@ UserStatus | getUserId | None | String | Returns a hardcoded user ID string ("us
 
 # 3. Testing
 ## 3.1 Development Testing
-Frontend focuses on UI and Backend focuses on main logics
+The frontend handles the user interface, while the backend manages the core application logic.
 ### 3.1.1 Frontend Testing
+Add gradle dependencies as below for unit test.
+```
+testImplementation("org.mockito:mockito-inline:5.2.0")              
+testImplementation("org.jetbrains.kotlin:kotlin-reflect")            
+testImplementation("junit:junit:4.13.2")                             
+testImplementation("androidx.test.ext:junit:1.1.5")                  
+testImplementation("org.robolectric:robolectric:4.12.2")             
+testImplementation("androidx.test:core:1.5.0")                       
+testImplementation("io.mockk:mockk:1.13.12")                         
+testImplementation("io.mockk:mockk-agent:1.13.11")                   
+testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
+testImplementation("com.google.code.gson:gson:2.9.0")                
+testImplementation(libs.junit)                                       
+
+```
 ### 3.1.2 Backend Testing (FastAPI)
 ## 3.2 Acceptance Testing
 # ✅ User Acceptance Testing Plan
