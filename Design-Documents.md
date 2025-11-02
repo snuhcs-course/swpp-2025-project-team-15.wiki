@@ -11,10 +11,9 @@
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-level Architecture
-![high level architecture](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/high_level_architecture_new.png)
+<img width="787" height="428" alt="high_level_architecture_new" src="https://github.com/user-attachments/assets/f9d3da16-b128-4e90-b66a-393891089bb0" />
 
-  
-High-Level Architecture  
+
 Our project consists of a frontend and a backend.
 
 The frontend is an Android application developed in Kotlin. It uses the Retrofit library for all HTTP communication with the backend API server. This part of the application is responsible for the user interface and all user-facing logic.
