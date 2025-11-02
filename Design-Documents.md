@@ -7,6 +7,7 @@
 | 1.1 | 2025-10-07 | added backend/ai api |
 | 1.2 | 2025-10-19 | added class diagram and frontend implementation details |
 | 1.3 | 2025-10-19 | updated backend class diagram and api list |
+| 1.4 | 2025-11-02 | updated testing plans and results |
 
 # 2. System Design
 ## 2.1 System Architecture
