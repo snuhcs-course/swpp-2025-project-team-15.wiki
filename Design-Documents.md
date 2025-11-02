@@ -779,6 +779,10 @@ Our project adopts the MVVM (Model–View–ViewModel) architecture.
 | ViewModel | JUnit 4 | >80% |
 | View | Robolectric + Espresso + JaCoCo | >80% |
 
+- Testing Result
+<img width="810" height="400" alt="image" src="https://github.com/user-attachments/assets/1055678e-6e4e-4eb6-80bc-e5fb84793356" />
+
+
 
 ### 3.1.2 Backend Testing
 - Node.js Express Server
