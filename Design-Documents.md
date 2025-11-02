@@ -785,7 +785,7 @@ Our project adopts the MVVM (Model–View–ViewModel) architecture.
     - Testing Environment Setup: ```npm install``` / ```npm test -- --coverage```
 
     - Testing Result
-<img width="801" height="474" alt="Image" src="https://github.com/user-attachments/assets/e33357b9-d4d9-448a-91c6-22b21bc4c59e" />
+<img width="810" height="450" alt="Image" src="https://github.com/user-attachments/assets/e33357b9-d4d9-448a-91c6-22b21bc4c59e" />
 
 - Flask Server
     - Testing Environment Setup: ```pip install pytest pytest-cov coverage```  
