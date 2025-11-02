@@ -771,9 +771,9 @@ debugImplementation(libs.androidx.compose.ui.test.manifest)
 ```
 | Component | Framework | Coverage Goal |
 |------------|------------|----------------|
-| Repository | JUnit + MockK |  |
-| ViewModel |  |  |
-| View |  |  |
+| Repository | JUnit + MockK | >80% |
+| ViewModel | JUnit 4 | >80% |
+| View | Robolectric + Espresso + JaCoCo | >80% |
 
 
 ### 3.1.2 Backend Testing
