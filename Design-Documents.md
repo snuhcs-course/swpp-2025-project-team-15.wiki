@@ -782,6 +782,10 @@ Our project adopts the MVVM (Model–View–ViewModel) architecture.
 
 ### 3.1.2 Backend Testing
 - Node.js Express Server
+    - Testing Environment Setup: ```npm install``` / ```npm test -- --coverage```
+
+    - Testing Result
+
 
 - Flask Server
     - Testing Environment Setup: ```pip install pytest pytest-cov coverage```  
