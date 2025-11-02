@@ -441,20 +441,246 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
 <details>
 <summary>📄 POST /api/ai/summarize-week</summary>
 
+- Request  
+
+```json
+{
+  "user_id": 1234,
+  "period": {
+    "range_type": "week",
+    "start_date": "2025-10-13",
+    "end_date": "2025-10-19"
+  }
+}
+```
+
+- Responce  
+
+```
+{
+    "success": true,
+    "result": {
+        "emotion_analysis": {
+            "distribution": {
+                "positive": 4,
+                "neutral": 1,
+                "negative": 2
+            },
+            "dominant_emoji": "🎉",
+            "emotion_score": 0.23,
+            "trend": "decreasing"
+        },
+        "highlights": [
+            {
+                "date": "2025-10-19",
+                "summary": "시험이 끝나고 성취감과 해방감을 맛보며 자신감을 느꼈다."
+            },
+            {
+                "date": "2025-10-16",
+                "summary": "스터디 친구들과의 협력으로 자신감이 높아지고 즐거운 학습 경험을 했다."
+            },
+            {
+                "date": "2025-10-14",
+                "summary": "목표를 완수하여 성취감이 있었으며, 하루 종일 공부를 몰입했다."
+            }
+        ],
+        "insights": {
+            "advice": "앞으로는 감정을 인정하고 관리하는 것이 중요하며, 작은 성공들도 자신감으로 연결시켜보세요.",
+            "emotion_cycle":"초기 긴장  포기하는 순간  해방감과 성취감으로 전환"
+        },
+        "summary": {
+            "emerging_topics": [
+                "공부",
+                "긴장",
+                "자책",
+                "성취감",
+                "친구"
+            ],
+            "overview": "이번 주는 시험 준비 동안의 긴장과 집중, 때로는 좌절과 자책이 교차하며 감정의 기복이 컸습니다. 그러나 마지막 날 시험이 끝나면서 큰 해방감과 성취감을 경험했고, 자신감도 조금 회복되었습니다.",
+            "title": "시험 준비와 해방감의 일주일"
+        }
+    }
+}
+```
+
 </details>
 
 <details>
 <summary>📄 POST /api/ai/summarize-month</summary>
+
+- Request  
+
+```json
+{
+    "user_id": 1234,
+    "period": {
+        "range_type": "month",
+        "start_date": "2025-10-01",
+        "end_date": "2025-10-31"
+        }
+}
+```
+
+- Responce  
+
+```
+{
+    "success": true,
+    "result": {
+        "insights": {
+            "advice": "지금의 어려움이 성장의 밑거름임을 기억하며, 작은 성취를 고무 삼아 지속적으로 자신을 격려하세요. 균형 잡힌 생활이 감정을 안정시키는 핵심임을 명심하고, 미래에 대한 희망을 갖고 앞으로 나아가세요.",
+            "emotion_cycle":"불안과 혼란 \n회복과 안정 \n자신감과 성취 \n성숙과 평화 \n희망과 미래를 향한 다짐"
+        },
+        "summary": {
+            "dominant_emoji": "🌟",
+            "emerging_topics": [
+                "불안",
+                "회복",
+                "성취감",
+                "균형",
+                "자기성장"
+            ],
+            "emotion_score": 0,
+            "emotion_statistics": {
+                "positive": 0,
+                "neutral": 0,
+                "negative": 0
+            },
+            "overview": "월초에는 불안과 혼란으로 시작했으나, 점차 루틴을 통해 안정감을 찾으며 자신감을 회복하는 모습이 흔적입니다. 중간의 성취와 안정적인 리듬이 더해져, 마지막에는 희망적이고 긍정적인 마무리로 마무리되었습니다. 전체적으로 감정은 시작의 어려움을 딛고 성장과 평온으로 향하는 흐름을 보여줍니다.",
+            "title": "10월의 성장과 회복"
+        },
+        "weeks": [
+            {
+                "average_emotion": -0.5,
+                "dominant_emoji": "😔",
+                "keywords": [
+                    "스트레스",
+                    "혼란",
+                    "불안",
+                    "피로",
+                    "실수"
+                ],
+                "overview": "새로운 프로젝트와 일정이 겹치며 정신없는 한 주였다. 실수도 많았고 자신감이 떨어졌다. 해야 할 일은 많은데 집중이 되지 않아 스스로를 자책했다.",
+                "title": "불안한 시작, 혼란스러운 마음",
+                "week_range": "2025-10-01~2025-10-07"
+            },
+            {
+                "average_emotion": 0.1,
+                "dominant_emoji": "🙂",
+                "keywords": [
+                    "루틴",
+                    "회복",
+                    "균형",
+                    "대화",
+                    "휴식"
+                ],
+                "overview": "하루하루 계획을 세우고 루틴을 만들며 조금씩 안정감을 되찾았다. 동료와의 대화 속에서 위로를 받았고, 짧은 산책이나 음악 감상이 도움이 되었다.",
+                "title": "균형을 찾아가는 시도",
+                "week_range": "2025-10-08~2025-10-14"
+            },
+            {
+                "average_emotion": 0.6,
+                "dominant_emoji": "😄",
+                "keywords": [
+                    "성취감",
+                    "자신감",
+                    "성장",
+                    "격려",
+                    "진전"
+                ],
+                "overview": "프로젝트의 중간 발표를 성공적으로 마치며 자신감을 얻었다. 주변의 격려 덕분에 성취감이 커졌다. 남은 과제들에 대한 의욕이 생겼다.",
+                "title": "자신감을 되찾다",
+                "week_range": "2025-10-15~2025-10-21"
+            },
+            {
+                "average_emotion": 0.4,
+                "dominant_emoji": "😊",
+                "keywords": [
+                    "안정",
+                    "여유",
+                    "균형",
+                    "성숙",
+                    "마음의 평화"
+                ],
+                "overview": "일과 휴식의 균형이 잘 잡히면서 감정이 안정되었다. 스스로의 한계를 인정하고, 완벽하지 않아도 괜찮다는 생각을 하게 되었다. 마음의 여유가 생겼다.",
+                "title": "안정된 리듬 속의 성숙",
+                "week_range": "2025-10-22~2025-10-28"
+            },
+            {
+                "average_emotion": 0.8,
+                "dominant_emoji": "🌟",
+                "keywords": [
+                    "다짐",
+                    "희망",
+                    "자기성장",
+                    "긍정",
+                    "미래"
+                ],
+                "overview": "한 달을 돌아보며 많이 성장했음을 느꼈다. 여전히 부족한 점은 있지만, 스스로를 믿고 나아가기로 다짐했다. 조용하지만 긍정적인 마무리였다.",
+                "title": "새로운 다짐, 다음을 향해",
+                "week_range": "2025-10-29~2025-10-31"
+            }
+        ]
+    }
+}
+```
 
 </details>
 
 <details>
 <summary>📄 POST /api/ai/ocr/diary</summary>
 
+- Request
+
+```json
+multipart/form-data
+    - image: multiple files
+```
+
+- Response
+
+```json
+{
+    "success": true,
+    "result": [
+        {
+            "date": "XXXX-06-00",
+            "refined_text": "오늘은 일기 쓸게 아무리 생각해도 없다. 여러 가지 사건도 있었지만 쓸 게 없었다. 일기를 오랫동안 안 써서 엄마에게 맹매를 맞았다. 눈물도 나오고 콧물도 나왔다. 일기는 세상에 왜 있을까? 일기가 없으면 안 될까? 일기를 꼭 써야 되나??"
+        },
+        {
+            "date": "XXXX-10-17",
+            "refined_text": "G하현 일기\nMON, 10:\n점심을 먹으러 나갔다가 벚나무 길을 걸었다. 까맣게 익어떨어진 버찌가 지나가는 사람들의 발밑에서 톡 터져 바닥을 물들이고 있었다. 초등학교 시절, 가족들과 함께 가까운 산을 오르던 일요일 아침이 떠올랐다. 일요일에 꼭 봐야 하는 텔레비전 프로그램을 포기하고 산에 따라갔던 이유는 올라가는 길에 하나씩 따먹던 버찌와 정상의 절에서 파는 단팥 수수부꾸미였다. 오가와 친가 모두 서울이라서 명절에 조차 시골에 갈 일이 없었던 나에게 나무 열매를 따먹는 일은 엄청나게 재미있고 신기한 놀이였다. 동그란 버찌를 발견하면 일단 입에 넣고 보던 그때와 다르게 이제는 손바닥 위에 올려놓고 그 까만 열매를 가만히 바라만 본다. 매연 가득한 차도의 공기를 떠올리며, 정말 먹어도 되는 걸까 의심하며. 그래도 여전히 나는 벚꽃보다 버찌가 반갑다. 바라보기만 해도 혀끝이 달다."
+        },
+        {
+            "date": "XXXX-XX-XX",
+            "refined_text": "나 너를 사랑하는지. 나는 모른다\n단 한 번 너의 얼굴 보기만 해도\n단 한번 너의 눈을 보기만 해도\n마음의 괴로움 모두 사라지니\n어떻게 이런 일이 내게 일어났는지는\n하느님만 아시리!\n나 너를 사랑하는지, 나는 모른다"
+        }
+    ]
+}
+```
+
 </details>
 
 <details>
 <summary>📄 POST /api/ai/ocr/memo</summary>
+
+- Request
+
+```json
+multipart/form-data
+    - image: file
+    - type: extract | describe
+```
+
+- Response
+
+```json
+{
+    "success": true,
+    "type": "describe",
+    "result": "The image features a cheerful animated character with short brown hair, wearing a red shirt with a blue number \"1\" on it and black shorts. The character is holding a butterfly net and is posed as if ready to catch something, with a playful expression on their face."
+}
+```
 
 </details>
 
