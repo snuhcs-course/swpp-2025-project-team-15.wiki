@@ -552,6 +552,33 @@ debugImplementation(libs.androidx.compose.ui.test.manifest)
 
 
 ### 3.1.2 Backend Testing (FastAPI)
+- Node.js Express Server
+
+- Flask Server
+    - Testing Environment Setup: ```pip install pytest pytest-cov coverage```  
+
+    - Testing Result
+
+```
+_________________ coverage: platform win32, python 3.10.18-final-0 __________________ 
+
+Name                                      Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------
+ai\services\analysis\diary_service.py        22      0   100%
+ai\services\analysis\routes.py               36      0   100%
+ai\services\analysis\summary_service.py      47      0   100%
+ai\services\extract\routes.py                 4      0   100%
+ai\services\image\image_service.py           55      2    96%   46, 98
+ai\services\image\routes.py                  27      4    85%   26-27, 43-44
+ai\services\merge\merge_service.py           19      1    95%   24
+ai\services\merge\routes.py                  23      2    91%   49-50
+ai\services\stt\routes.py                    14      1    93%   20
+ai\services\stt\stt_service.py               13      1    92%   22
+-----------------------------------------------------------------------
+TOTAL                                       260     11    96%
+===================== 16 passed, 3 warnings in 88.21s (0:01:28) ===================== 
+
+```
 ## 3.2 Acceptance Testing
 # ✅ User Acceptance Testing Plan
 
