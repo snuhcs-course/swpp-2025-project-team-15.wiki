@@ -743,8 +743,6 @@ The frontend handles the user interface, while the backend manages the core appl
 ### 3.1.1 Frontend Testing
 - Setup the Testing Environment:
 
-  - Use [Espresso](https://developer.android.com/training/testing/espresso?hl=ko) for UI testing.
-
   - Add gradle dependencies as below for unit test.
 ```
 testImplementation("org.mockito:mockito-inline:5.2.0")              
@@ -759,16 +757,6 @@ testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
 testImplementation("com.google.code.gson:gson:2.9.0")                
 testImplementation(libs.junit)                                 
 testImplementation("org.jetbrains.kotlin:kotlin-test:2.0.21")
-```
-  - Add gradle dependencies as below for instrumented test.
-```
-androidTestImplementation(libs.androidx.junit)                       
-androidTestImplementation(libs.androidx.espresso.core)               
-androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
-androidTestImplementation("androidx.test.espresso:espresso-intents:3.6.1")
-androidTestImplementation("androidx.test.espresso:espresso-contrib:3.6.1")
-androidTestImplementation(platform(libs.androidx.compose.bom))
-androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 ```
   - Add gradle dependencies as below for debug/test utility.
 ```
