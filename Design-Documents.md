@@ -769,7 +769,7 @@ Our project adopts the MVVM (Model–View–ViewModel) architecture.
 |------------|------------|----------------|
 | Repository | JUnit + MockK | >80% |
 | ViewModel | JUnit 4 | >80% |
-| View | Robolectric + Espresso + JaCoCo | >80% |
+| View | Robolectric + JaCoCo | >80% |
 
 - Testing Result
 <img width="525" height="514" alt="image" src="https://github.com/user-attachments/assets/286d21a2-0529-4e44-b9f9-eda084049177" />
