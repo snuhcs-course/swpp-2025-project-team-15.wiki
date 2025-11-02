@@ -769,6 +769,8 @@ androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 debugImplementation(libs.androidx.compose.ui.tooling)
 debugImplementation(libs.androidx.compose.ui.test.manifest)
 ```
+Our project adopts the MVVM (Model–View–ViewModel) architecture.
+
 | Component | Framework | Coverage Goal |
 |------------|------------|----------------|
 | Repository | JUnit + MockK | >80% |
