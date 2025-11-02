@@ -11,7 +11,7 @@
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-level Architecture
-<img width="800" height="400" alt="Image" src="https://github.com/user-attachments/assets/426690da-5ffa-475d-a440-b0e760045424" />
+![high level architecture](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/high_level_architecture_new.png)
 
   
 High-Level Architecture  
