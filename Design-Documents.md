@@ -734,7 +734,10 @@ multipart/form-data
 
 # 3. Testing
 ## 3.1 Development Testing
-Testing Rule: **Each developer performs testing for every pull request.**
+### Testing Rule: 
+
+- **who** : Each developer performs testing **on the parts they developed.**
+- **when** : Each developer performs testing **for every pull request.**
 
 The frontend handles the user interface, while the backend manages the core application logic.
 ### 3.1.1 Frontend Testing
