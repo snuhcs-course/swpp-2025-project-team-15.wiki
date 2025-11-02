@@ -777,7 +777,7 @@ debugImplementation(libs.androidx.compose.ui.test.manifest)
 | View |  |  |
 
 
-### 3.1.2 Backend Testing (FastAPI)
+### 3.1.2 Backend Testing
 - Node.js Express Server
 
 - Flask Server
