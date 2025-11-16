@@ -737,6 +737,33 @@ multipart/form-data
 | `inner_id` | Unique and immutable |
 | All fields optional | PATCH supports partial updates |
 
+### 2.3.3 Frontend
+# 🧩 Implementation Details — Frontend (Kotlin)
+
+## **1. SessionManager**
+> Handles user authentication (login & signup). Manage encryption keys directly using AndroidKeyStore and encrypt/decrypt data with Cipher API.
+
+- **`saveSession(userId, token)`**  
+  save user information and authentication token in encrypted form, if login is successful. 
+
+- **`getToken()`**  
+  get decrypted authentication token
+
+- **`clearSession()`** 
+  logout and clear all information
+
+## **2. DailyWriteActivity**
+
+> the activity that user can write memo of the day
+
+- **`addTextMemoToList(context, memoType)`**  
+    save text memo to viewModel.
+
+- ** showEditMemoDialog(memo) **
+    show memo edit dialog when the memo is clicked.
+
+---
+
 # 3. Testing
 ## 3.1 Development Testing
 ### Testing Rule: 
