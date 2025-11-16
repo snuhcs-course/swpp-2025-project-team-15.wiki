@@ -8,6 +8,7 @@
 | 1.2 | 2025-10-19 | added class diagram and frontend implementation details |
 | 1.3 | 2025-10-19 | updated backend class diagram and api list |
 | 1.4 | 2025-11-02 | updated testing plans and results |
+| 1.5 | 2025-11-16 | updated class diagram and test results |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -73,7 +74,7 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
 
 #### StatisticsActivity
 
-![frontend class diagram-StatisticsActivity](https://github.com/user-attachments/assets/be028026-a345-4caa-87bf-8d263f63f831)
+<img width="550" height="450" alt="image" src="https://github.com/user-attachments/assets/602038c2-cbf1-49da-be77-7302e4d3c870" />
 
 ### 2.2.2 Backend Class Diagram
 ![backend class diagram](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/backend_diagram.png)
