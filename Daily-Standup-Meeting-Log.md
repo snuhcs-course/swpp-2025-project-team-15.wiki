@@ -509,6 +509,24 @@
 ### Date: 2025-11-13 (17:00 - 17:10)
 |  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
 |---|---|---|---|---|---|
+| Yesterday(한 일) | X | X | 머지 구현 | X | 캘린더 완성 |
+| Today(할 일) | 로그인 구현 | 통계창 개편 | 코드 정리 후 pr | 통계 룸과 페이지 연결 | 로딩 gif 넣기 |
+| Blockers |X | X | X | X | X |
+
+---
+
+### Date: 2025-11-15 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
 | Yesterday(한 일) | X | X | X | X | X |
-| Today(할 일) | X | X | X | X | X |
+| Today(할 일) | testing | testing | testing | testing | testing |
+| Blockers |X | X | X | X | X |
+
+---
+
+### Date: 2025-11-16 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) | X | X | X | X | X |
+| Today(할 일) | demo 준비 | demo 준비 | demo 준비 | demo 준비 | demo 준비 |
 | Blockers |X | X | X | X | X |
