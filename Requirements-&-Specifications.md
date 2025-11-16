@@ -42,14 +42,11 @@ These are users who would benefit most from Sumdays' differentiated AI-powered f
 | AI Diary Generation | X | X | O | O |
 | Provision of Various Diary Styles | X | X | X | O |
 | AI Extraction and Generation of Personal Journaling Style | X | X | X | O |
-| Setting of AI Inference Strength for Diary Generation | X | X | X | O |
-| Photo Scanning for Diary Input and Storage | X | X | X | O |
 | Daily and Weekly Summaries | O | O | O | O |
 | Emotion Extraction | X | X | O | O |
 | Emotion Statistics/Metrics | O | O | O | O |
 | Direct Input Reminders (Reminders allowing immediate entry from the notification bar) | X | X | X | O |
 | Past Diary-Based Contextual Reminders | X | X | X | O |
-| Editing Event Order and Prioritization (Manual arrangement and designation of importance for memo events) | X  | O | X | O |
 
 ---
 
@@ -101,8 +98,8 @@ As a user who wants to actively reflect on my day, I want to be able to drag and
 
 ## Nonfunctional Requirements
 
-- **Security**: Customers data will be encrypted when stored, and will not be accessible to third-parties without customers consent.
-- **Latency**: All data loading must happen in no more than 1 second. It must take no more than 1 sec to merge two memos, and no more than 3 secs to create a diary at once.
+- **Security**: Customers data will not be accessible to third-parties without customers consent.
+- **Latency**: All data loading must happen in no more than 1 second. It must take no more than 2 sec to merge two memos, and no more than 4 secs to create a diary at once.
 - **Compatibility**: The application must operate reliably on all Android devices running API level 24 (Nougat) or higher.
 ---
 
