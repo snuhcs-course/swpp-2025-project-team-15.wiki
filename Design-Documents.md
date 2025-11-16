@@ -833,13 +833,49 @@ Our project adopts the MVVM (Model–View–ViewModel) architecture.
 
 ### 3.1.2 Backend Testing
 - Node.js Express Server
-    - Testing Environment Setup: ```npm install``` / ```npm test -- --coverage```
+    - Testing Environment Setup: ```npm install``` / ```npx jest --coverage```
 
     - Testing Result
-<img width="810" height="450" alt="Image" src="https://github.com/user-attachments/assets/e33357b9-d4d9-448a-91c6-22b21bc4c59e" />
+
+```
+--------------------------------|---------|----------|---------|---------|---------------------------------------
+File                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+--------------------------------|---------|----------|---------|---------|---------------------------------------
+All files                       |    90.4 |    84.55 |   83.33 |   91.42 |                                       
+ sumdays-backend                |    87.5 |      100 |       0 |    87.5 |                                       
+  app.js                        |    87.5 |      100 |       0 |    87.5 | 10                                    
+ sumdays-backend/controllers    |   87.44 |    86.56 |   81.81 |   88.03 |                                       
+  authController.js             |   93.02 |    93.33 |     100 |   93.02 | 90,111-112                            
+  dailyController.js            |   76.92 |       70 |   55.55 |   78.94 | ...91,120,140,148-149,156-157,171,189 
+  memosController.js            |   90.76 |    94.44 |     100 |   90.76 | 35,57-58,79,100,127                   
+  photosController.js           |   94.33 |    92.85 |     100 |      94 | 50,76,103                             
+ sumdays-backend/controllers/ai |   91.02 |     82.6 |   89.47 |   93.19 |                                       
+  analyzeController.js          |    87.5 |       80 |   88.88 |   86.36 | 34,48,66-67,157,281                   
+  extractController.js          |   89.28 |    71.42 |      50 |   92.59 | 49-50                                 
+  mergeController.js            |     100 |    94.73 |     100 |     100 | 72                                    
+  ocrController.js              |   89.18 |    83.33 |     100 |   94.28 | 85-86                                 
+  sttController.js              |   94.44 |       75 |     100 |     100 | 27                                    
+ sumdays-backend/db             |     100 |      100 |     100 |     100 |                                       
+  db.js                         |     100 |      100 |     100 |     100 |                                       
+ sumdays-backend/routes         |     100 |      100 |     100 |     100 |                                       
+  ai.js                         |     100 |      100 |     100 |     100 |                                       
+  auth.js                       |     100 |      100 |     100 |     100 |                                       
+  index.js                      |     100 |      100 |     100 |     100 |                                       
+ sumdays-backend/routes/db      |     100 |      100 |     100 |     100 |                                       
+  daily.js                      |     100 |      100 |     100 |     100 |                                       
+  memos.js                      |     100 |      100 |     100 |     100 |                                       
+  photos.js                     |     100 |      100 |     100 |     100 |                                       
+--------------------------------|---------|----------|---------|---------|---------------------------------------
+Test Suites: 10 passed, 10 total
+Tests:       59 passed, 59 total
+Snapshots:   0 total
+Time:        17.375 s
+Ran all test suites.
+
+```
 
 - Flask Server
-    - Testing Environment Setup: ```pip install pytest pytest-cov coverage```  
+    - Testing Environment Setup: ```pip install pytest pytest-cov coverage``` / ```pytest --cov=services --cov-report=term-missing``` 
 
     - Testing Result
 
