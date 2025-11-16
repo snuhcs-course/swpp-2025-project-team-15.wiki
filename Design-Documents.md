@@ -749,7 +749,7 @@ multipart/form-data
 - **`getToken()`**  
   get decrypted authentication token
 
-- **`clearSession()`** 
+- **`clearSession()`**  
   logout and clear all information
 
 ## **2. DailyWriteActivity**
@@ -759,7 +759,7 @@ multipart/form-data
 - **`addTextMemoToList(context, memoType)`**  
     save text memo to viewModel.
 
-- ** showEditMemoDialog(memo) **
+- ** showEditMemoDialog(memo) **  
     show memo edit dialog when the memo is clicked.
 
 ---
