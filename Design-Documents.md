@@ -352,7 +352,35 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
         {"id": 3, "content": "저녁을 가족과 먹었다.", "order": 2},
         {"id": 2, "content": "점심은 친구와 맛있게 먹었다.", "order": 3}
     ],
-    "end_flag": false
+    "end_flag": false,
+    "style_examples": [
+        "자고 싶어! 졸려! 나는 아무것도 하기 싫지롱~",
+        "오늘은 일기 쓸게 아무리 생각해도 없다",
+        "일기는 세상에 왜 있을까? 일기가 없으면 안 될까? 일기를 꼭 써야 되나??",
+        "눈물도 나오고 콧물도 나왔다"
+    ],
+    "style_prompt": {
+        "common_phrases": [
+            "자고 싶어",
+            "그냥 없었다",
+            "왜 있을까?"
+        ],
+        "emotional_tone": "감정 표현이 강하며 다채롭고 직접적, 때로는 불평과 슬픔이 섞임",
+        "formality": "반말, 구어체, 친근하고 자연스러운 말투",
+        "irony_or_sarcasm": "없음",
+        "lexical_choice": "구어체적 어휘와 감정을 드러내는 단어가 주를 이룸",
+        "pacing": "빠름, 감정을 빠르게 전달하는 리듬",
+        "sentence_endings": [
+            "~!",
+            "~지롱~",
+            "!!",
+            "??"
+        ],
+        "sentence_length": "짧음",
+        "sentence_structure": "단문 위주, 감정을 직설적으로 표현하는 구조",
+        "slang_or_dialect": "반말, 일부 인터넷체적 어법 사용",
+        "tone": "경쾌하고 자주 감정을 드러내는, 일상적이고 솔직한 분위기"
+    }
 }
 ```
 2. merge to diary
@@ -364,20 +392,43 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
         {"id": 3, "content": "저녁을 가족과 먹었다.", "order": 2},
         {"id": 2, "content": "점심은 친구와 맛있게 먹었다.", "order": 3}
     ],
-    "end_flag": true
+    "end_flag": true,
+    "style_examples": [
+        "자고 싶어! 졸려! 나는 아무것도 하기 싫지롱~",
+        "오늘은 일기 쓸게 아무리 생각해도 없다",
+        "일기는 세상에 왜 있을까? 일기가 없으면 안 될까? 일기를 꼭 써야 되나??",
+        "눈물도 나오고 콧물도 나왔다"
+    ],
+    "style_prompt": {
+        "common_phrases": [
+            "자고 싶어",
+            "그냥 없었다",
+            "왜 있을까?"
+        ],
+        "emotional_tone": "감정 표현이 강하며 다채롭고 직접적, 때로는 불평과 슬픔이 섞임",
+        "formality": "반말, 구어체, 친근하고 자연스러운 말투",
+        "irony_or_sarcasm": "없음",
+        "lexical_choice": "구어체적 어휘와 감정을 드러내는 단어가 주를 이룸",
+        "pacing": "빠름, 감정을 빠르게 전달하는 리듬",
+        "sentence_endings": [
+            "~!",
+            "~지롱~",
+            "!!",
+            "??"
+        ],
+        "sentence_length": "짧음",
+        "sentence_structure": "단문 위주, 감정을 직설적으로 표현하는 구조",
+        "slang_or_dialect": "반말, 일부 인터넷체적 어법 사용",
+        "tone": "경쾌하고 자주 감정을 드러내는, 일상적이고 솔직한 분위기"
+    }
 }
 ```
 
 - Response
 1. merge to memo
 
-```json
-{
-    "success": true,
-    "merged_content": {
-        "merged_content": "오늘은 차분하게 흘러간 하루였다. 아침으로 빵을 먹으며 하루를 시작했고, 저녁은 가족과 함께 보내며 따뜻한 시간을 보냈다. 점심은 친구와 맛있게 먹었다. 이렇게 작은 순간들이 모여 오늘을 완성했다."
-    }
-}
+```stream response
+아침에 빵 먹었지롱~ 가볍게 시작하는게 제일인 것 같아! 저녁은 가족이랑 같이  먹었는데, 별거 없었어. 그저 평범한 하루였지. 점심은 친구랑 맛있게 먹었어! 웃 음 도 터지고, 그런 소소한 순간들이 더 좋아진다니까. 오늘은 특별히 별다른 일  없었지만, 그냥 조용히 흘러가는 하루가 나쁘지 않아! 아, 근데 왜 이렇게 시간이 빨리 가는지 모르겠어. 자고 싶어!!
 ```
 
 2. merge to diary
@@ -694,7 +745,7 @@ multipart/form-data
 
 - Request
 
-```json
+```
 {
     "content_type": "multipart/form-data",
     "form_fields": {
@@ -722,6 +773,52 @@ multipart/form-data
 
 <details>
 <summary>📄 POST /api/ai/extract-style</summary>
+
+- Request
+
+```
+Content-Type: multipart/form-data
+
+diaries(text): ["일기텍스트1", "일기텍스트2", "일기텍스트3"]
+images(file): (업로드한 일기 사진 여러 개)
+```
+
+- Response
+
+```json
+{
+    "success": true,
+    "style_vector": [길이 768의 float list],
+    "style_examples": [
+        "자고 싶어! 졸려! 나는 아무것도 하기 싫지롱~",
+        "오늘은 일기 쓸게 아무리 생각해도 없다",
+        "일기는 세상에 왜 있을까? 일기가 없으면 안 될까? 일기를 꼭 써야 되나??",
+        "눈물도 나오고 콧물도 나왔다"
+    ],
+    "style_prompt": {
+        "common_phrases": [
+            "자고 싶어",
+            "그냥 없었다",
+            "왜 있을까?"
+        ],
+        "emotional_tone": "감정 표현이 강하며 다채롭고 직접적, 때로는 불평과 슬픔이 섞임",
+        "formality": "반말, 구어체, 친근하고 자연스러운 말투",
+        "irony_or_sarcasm": "없음",
+        "lexical_choice": "구어체적 어휘와 감정을 드러내는 단어가 주를 이룸",
+        "pacing": "빠름, 감정을 빠르게 전달하는 리듬",
+        "sentence_endings": [
+            "~!",
+            "~지롱~",
+            "!!",
+            "??"
+        ],
+        "sentence_length": "짧음",
+        "sentence_structure": "단문 위주, 감정을 직설적으로 표현하는 구조",
+        "slang_or_dialect": "반말, 일부 인터넷체적 어법 사용",
+        "tone": "경쾌하고 자주 감정을 드러내는, 일상적이고 솔직한 분위기"
+    }
+}
+```
 
 </details>
 
@@ -847,13 +944,14 @@ Our project adopts the MVVM (Model–View–ViewModel) architecture.
 | View | Robolectric + JaCoCo | >80% |
 
 - Testing Result
-<img width="525" height="514" alt="image" src="https://github.com/user-attachments/assets/286d21a2-0529-4e44-b9f9-eda084049177" />
+<img width="1070" height="917" alt="image" src="https://github.com/user-attachments/assets/ad33edd2-f9d2-4f46-9f8c-654904a33aaf" />
 
 
 
 ### 3.1.2 Backend Testing
 - Node.js Express Server
     - Testing Environment Setup: ```npm install``` / ```npx jest --coverage```
+    - Goal: > 90%
 
     - Testing Result
 
@@ -896,6 +994,7 @@ Ran all test suites.
 
 - Flask Server
     - Testing Environment Setup: ```pip install pytest pytest-cov coverage``` / ```pytest --cov=services --cov-report=term-missing``` 
+    - Goal: > 90%
 
     - Testing Result
 
