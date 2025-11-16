@@ -759,8 +759,18 @@ multipart/form-data
 - **`addTextMemoToList(context, memoType)`**  
     save text memo to viewModel.
 
-- ** showEditMemoDialog(memo) **  
+- **` showEditMemoDialog(memo) `**  
     show memo edit dialog when the memo is clicked.
+
+## **3. CalendarActivity**
+
+> the activity that user can see calendar that summarizes month.
+
+- **`observeMonthlyData(position)`**  
+    subscribe monthly data from room database
+
+- **` setCustomCalendar() `**  
+    show current month, and enable the user to scroll the calendar.
 
 ---
 
