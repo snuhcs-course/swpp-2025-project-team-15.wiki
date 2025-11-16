@@ -762,7 +762,27 @@ multipart/form-data
 - **` showEditMemoDialog(memo) `**  
     show memo edit dialog when the memo is clicked.
 
-## **3. CalendarActivity**
+## **3. DailySumActivity**
+
+> the activity that user can merge memoes manually or automatically.
+
+- **`showAllMergedSheet() `**  
+    the method that shows all memoes to the screen
+
+- **` showLoading() `**  
+    When all merging is done, show loading animation until the loading is done.
+
+## **4. MemoMergeAdapter**
+
+> the class that manages memoes while user is merging memoes in DailySumActivity.
+
+- **`mergeByIndex(fromIndex, toIndex, mergedIds) `**  
+    If the MemoList indexes and ids are given to merge as arguments, two memos are merged into one.
+
+- **` mergeTextByIds(mergedIds, endFlag, onPartial)  `**  
+    Combine the memo texts corresponding to the given memo IDs using OpenAI. Return the combined sentence.
+
+## **5. CalendarActivity**
 
 > the activity that user can see calendar that summarizes month.
 
@@ -772,7 +792,7 @@ multipart/form-data
 - **` setCustomCalendar() `**  
     show current month, and enable the user to scroll the calendar.
 
-## **4. CalendarActivity**
+## **6. DailyReadActivity**
 
 > the activity that user can see the diary and ai comment.
 
