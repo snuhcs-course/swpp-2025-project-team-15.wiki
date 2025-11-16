@@ -772,6 +772,19 @@ multipart/form-data
 - **` setCustomCalendar() `**  
     show current month, and enable the user to scroll the calendar.
 
+## **4. CalendarActivity**
+
+> the activity that user can see the diary and ai comment.
+
+- **`updateUI()`**  
+    update UI as current state. called when the elements are changed.
+
+- **` toggleEditMode(isEditing) `**  
+    If user selected to edit the diary manually, it changes the activity to edit mode. when it's done, it finishes edit mode.
+
+- **` showReanalysisDialog(updatedContent) `**  
+    If edit mode is finished, ask to user if he or she wants to get new ai comment from the modified diary.
+
 ---
 
 # 3. Testing
