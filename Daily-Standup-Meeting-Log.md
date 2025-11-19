@@ -575,3 +575,10 @@
 | Yesterday(한 일) | X | X | X | X | X |
 | Today(할 일) | demo 준비 | demo 준비 | demo 준비 | demo 준비 | demo 준비 |
 | Blockers |X | X | X | X | X |
+
+### Date: 2025-11-16 (17:00 - 17:10)
+|  | 김민규 | 김온 | 김하늘 | 김호인 | 조영욱 |
+|---|---|---|---|---|---|
+| Yesterday(한 일) | X | X | 주간 요약 api 수정 | black box 테스팅 | X |
+| Today(할 일) | X | ui 그리기 | 스타일 추출 수정 | 통계 세부 페이지 만들기 | black box 테스팅 |
+| Blockers |X | X | X | X | X |
