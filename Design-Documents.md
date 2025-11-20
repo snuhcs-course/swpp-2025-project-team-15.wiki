@@ -944,7 +944,7 @@ Our project adopts the MVVM (Model–View–ViewModel) architecture.
 | View | Robolectric + JaCoCo | >80% |
 
 - Testing Result
-<img width="1070" height="917" alt="image" src="https://github.com/user-attachments/assets/ad33edd2-f9d2-4f46-9f8c-654904a33aaf" />
+<img width="900" height="700" alt="image" src="https://github.com/user-attachments/assets/ad33edd2-f9d2-4f46-9f8c-654904a33aaf" />
 
 
 
