@@ -5,6 +5,7 @@
 | 1.0 | 2025-10-04 | initial |
 | 1.1 | 2025-10-05 | added Competitive Landscape and Functional/Nonfunctional requirements |
 | 1.2 | 2025-10-19 | added user story(5) and updated Competitive Landscape |
+| 1.3 | 2025-11-26 | changed Landscape |
 
 
 ## Project abstract
@@ -46,7 +47,6 @@ These are users who would benefit most from Sumdays' differentiated AI-powered f
 | Emotion Extraction | X | X | O | O |
 | Emotion Statistics/Metrics | O | O | O | O |
 | Direct Input Reminders (Reminders allowing immediate entry from the notification bar) | X | X | X | O |
-| Past Diary-Based Contextual Reminders | X | X | X | O |
 
 ---
 
