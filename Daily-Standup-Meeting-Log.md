@@ -291,18 +291,16 @@
 - refactoring(ai 티 지우기) (각자 맡은 부분?)
 
 - 맡을 부분
-- 김하늘	- settings/ settings
-- 김온	- daily/ SUM tutorial treetiledrawble
-- 김호인	- reminder/ statistics/ login registeration myapplication statistics 
-- 조영욱	- audio/ auth/ calendar/ READ CALENDAR WRITE
-- 김민규 - data/ network/ utils/
+ - 1. 김하늘	- settings/ settings
+ - 2. 김온	- daily/ SUM tutorial treetiledrawble
+ - 3. 김호인	- reminder/ statistics/ login registeration myapplication statistics 
+ - 4. 조영욱	- audio/ auth/ calendar/ READ CALENDAR WRITE
+ - 5. 김민규 - data/ network/ utils/
 
 - document 	- req & spec : wireframe - 김온
 		- design document : (머지 관련 고민 부분) - 김하늘
 
 - 데모 영상 제작
-
-
 - 사진첩. db에 저장? - 조영욱
 - 로그인 버튼 색 바꾸기/ 글씨 색 안보임 - 김호인
 - 투토리얼 안보임. 배경색 지정. 버튼 위치 바꾸기. - 김온
