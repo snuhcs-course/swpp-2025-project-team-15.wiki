@@ -282,6 +282,42 @@
 - 전체: 코드 정리(주석 및 구조 정리)
 - 전체: 버튼색들 style 페이지의 보라색으로 통일
 
+---
+
+### Date: 2025-11-27 (18:00 - 19:00)
+- **참석자:** 김하늘, 조영욱, 김호인, 김온, 조영욱
+- **회의 내용:**  
+- 테스팅 (각자 맡은 부분?)
+- refactoring(ai 티 지우기) (각자 맡은 부분?)
+
+- 맡을 부분
+- 김하늘	- settings/ settings
+- 김온	- daily/ SUM tutorial treetiledrawble
+- 김호인	- reminder/ statistics/ login registeration myapplication statistics 
+- 조영욱	- audio/ auth/ calendar/ READ CALENDAR WRITE
+- 김민규 - data/ network/ utils/
+
+- document 	- req & spec : wireframe - 김온
+		- design document : (머지 관련 고민 부분) - 김하늘
+
+- 데모 영상 제작
+
+
+- 사진첩. db에 저장? - 조영욱
+- 로그인 버튼 색 바꾸기/ 글씨 색 안보임 - 김호인
+- 투토리얼 안보임. 배경색 지정. 버튼 위치 바꾸기. - 김온
+- 투토리얼 다시보기 버튼 세팅 페이지에 - 김온
+- write / sum 말풍선 크기 키우기 - 김민규
+- 캘린더 - 날짜 누르면 스크롤다운 - 조영욱
+- 캘린더 - 오늘 강조 박스 높이 줄이기 - 조영욱
+- 음성 녹음 시 전송버튼 안보이게? - 조영욱
+- 스크롤뷰로 세팅 세부 다 바꾸기 - 김하늘
+- 리마인더 오류 - 김호인
+- 기본 스타일 정상적인 걸로 바꾸기 - 김하늘
+- image/ 폴더 지우기 - 조영욱
+
+- 포스터 초안의 초안 - 김민규
+
 # 2. Daily Standup Meeting Log
 
 ### Date: 2025-10-03 (17:00 - 17:10)
