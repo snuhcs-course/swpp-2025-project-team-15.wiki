@@ -105,4 +105,5 @@ As a user who wants to actively reflect on my day, I want to be able to drag and
 
 ## UI Wireframe
 
-![ui wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/wireframe.png)
+![ui wireframe]
+<img width="945" height="720" alt="wireframe" src="https://github.com/user-attachments/assets/74d22198-f7e9-48bb-bb58-879f2112278d" />
