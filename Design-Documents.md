@@ -85,7 +85,7 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
 ![backend class diagram](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/backend_diagram.png)
 
 ### 2.2.3 DB Model
-![db diagram]<img width="826" height="617" alt="Image" src="https://github.com/user-attachments/assets/6be6e5ce-194d-4699-95c7-b5aa7eae0329" />
+<img width="826" height="617" alt="Image" src="https://github.com/user-attachments/assets/6be6e5ce-194d-4699-95c7-b5aa7eae0329" />
 
 ## 2.3. Implementation Details
 
