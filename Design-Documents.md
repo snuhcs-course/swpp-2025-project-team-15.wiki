@@ -9,7 +9,7 @@
 | 1.3 | 2025-10-19 | updated backend class diagram and api list |
 | 1.4 | 2025-11-02 | updated testing plans and results |
 | 1.5 | 2025-11-16 | updated class diagram and test results |
-| 1.6 | 2025-11-30 | updated class diagram and test results and api |
+| 1.6 | 2025-11-30 | updated class diagram/test results/api, added Failure Report |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -1078,4 +1078,222 @@ TOTAL                                            417     30    93%
 | **3** | The user can **merge memos by dragging** them together. | When one memo is dragged onto another, both are combined into a single merged memo. | A merged memo replaces the two selected memos and contains combined content. |
 | **4** | As a user, I want to open the **Statistics screen** from the main page so that I can view my activity statistics. |The app navigates to **StatisticsActivity**, and the user’s statistical data loads and displays correctly. | Tapping the “View Statistics” button successfully opens the Statistics screen. Statistical data is correctly displayed in the RecyclerView or chart area. Background image tiling and scroll animations function smoothly without distortion. |
 | **5** | The user can create a memo through **voice input** by pressing the **microphone button.** | When the user speaks after pressing the microphone button, the speech is converted into text and saved as a memo. | The memo text matches the spoken input accurately. |
+
+---
+---
+
+# Failure Report — Merge Pipeline 기술 실험 정리
+
+본 보고서는 팀에서 Merge Pipeline의 완성도를 높이기 위해 시도했던 다양한 기술적 접근들 중, **최종적으로 채택되지 않은 방식들(부분 채택 포함)**의 문제점과 한계, 그리고 실제로 구축했던 파이프라인과 차이를 정리한다.  
+결론적으로, 기술적으로 더 난이도 높은 접근을 다양하게 시도해 보았으나, **프롬프트 기반의 단순·직접 생성 방식(메모 단위, 4번)**이 성능·비용·개발 난이도 측면에서 가장 효율적이라는 판단을 내렸다.
+
+---
+
+## 판단 기준
+
+- 속도
+- 문체 재현 정도
+- 원본 메모를 충실히 반영
+- 문단/문장의 자연스러움
+- 전체적인 흐름의 자연스러움
+
+---
+
+## 1. 기존 방식: 메모 전체를 한 번에 넣고 일기 생성
+
+### 장점
+- 스트리밍이 끊기지 않음  
+- 구현 간단
+
+### 문제점
+- **억측(hallucination)** 발생률이 높음  
+- 특정 메모 내용을 무시하고 임의로 문단을 만들어냄  
+- end_flag = false(중간 생성)일 때 **하루 총괄 문단을 억지로 넣는 현상**이 발생 → 매우 어색함
+
+---
+
+## 2. 로컬 LLM + Logits Steering
+
+### 기술적 난이도
+- 모델 로딩, 토크나이저 커스터마이징, steering 벡터 적용 등 구현 난이도 최상
+
+### 시도 이유
+- style vector와의 cosine similarity 기반 **토큰 단위 조절**을 통한 **높은 수준의 문체 재현** 기대
+
+### 실제 결과 및 문제점
+- 문체는 문장/문단 단위의 전역적 맥락 판단이 필요한데, logits steering은 **토큰 단위 조절**에만 유리  
+- **속도 매우 느림**  
+- 특정 단어 무한 반복(collapse) 문제  
+- 구현 대비 성능 향상 거의 없음
+
+### 결론
+→ **비효율적**, 실사용 불가 → **포기**
+
+---
+
+## 3. (메모 단위로 누적 생성하는 방식) 후보 생성 → Rerank → 최종 선택 후 누적
+
+### 목표
+- 각 메모마다 후보 여러 개 생성  
+- Sentence-BERT 임베딩으로 style vector와 가장 가까운 후보 선택
+
+### 장점
+- **스타일 일관성이 가장 높음**  
+- 메모 누락·억측 거의 없음  
+- 기존 full-prompt(1번) 방식의 문제 대부분 해결
+
+### 문제점
+- 후보 수만큼 **속도 저하 + 비용 증가**  
+- **스트리밍 불가능**  
+- 서버 부담 커서 실서비스 적용 어려움
+
+### 결론
+→ 기술적으로 의미 있었으나 **서비스 효율성(시간/합치는 즐거움)과 충돌 → 최종 미채택**  
+→ 단, **설정의 실험실 페이지에서 선택 가능** 하도록 했음.
+
+---
+
+## 4. (메모 단위로 누적 생성하는 방식) 후보간 비교 없이 한 번만 생성
+
+### 방식
+- 각 메모마다 바로 일기 문장 생성  
+- gpt 내부적으로 메모 단위로 생성하도록 해서 한 번만 호출
+- 스타일 프롬프트 적용  
+
+### 장점
+- 후보 방식보다 **빠름**  
+- **스트리밍 가능**  
+- full-prompt(1번) 보다 **정확도와 일관성 우수**  
+- 개발 난이도 낮음 / 유지 쉬움  
+- 비용 절감
+
+### 단점
+- rerank 방식 대비 약간의 완성도 차이 존재  
+
+### 결론
+→ **성능·비용·속도·유지보수성 모두 균형적**  
+→ **최종 채택 방식**
+
+---
+
+## 5. 추가 개선: Temperature 조절 기능 + 스타일 추출 및 적용 방식 개선
+
+### 1. Temperature 조절 기능
+- 사용자 선택지를 넓히기 위해 **temperature 조절 기능** 추가  
+- 창의성·추측 허용 범위를 사용자가 직접 선택 가능  
+- 문체 적용 강도는 기존 시스템 유지
+
+### 2. 스타일 추출 및 적용 방식 개선
+#### 방식
+- 적은 양의 input 만으로 문체를 분석하고 비슷한 결과물을 생성하기 위해 스타일 분석시 다음의 세 가지를 추출한다.
+1. 문장 임베딩을 통해 얻은 모든 input의 평균 **style_vector**
+2. 스타일 벡터와 비교하여 추출한 문체를 대표하는 **style_example(예문)**
+3. gpt가 문체를 반영하여 생성하도록 만든 **style_prompt**
+
+#### 기존 방식
+- 기존의 style_prompt는 스타일을 분석하는데 초점을 맞췄으며, 따라서 적용하여 일기를 생성할 때는 결과물이 아쉬웠다.
+
+```json
+
+{
+  "tone": "글 전반의 말투/분위기",
+  "formality": "격식체 / 반말 / 구어체 / 문어체 / 혼합",
+  "sentence_length": "짧음 / 중간 / 김",
+  "sentence_structure": "단문 위주 / 중문+접속사 위주 / 묘사 강조형 / 여운 남김 / 파편적 서술 등",
+  "sentence_endings": ["대표적인 문장 어미/종결 표현"],
+  "lexical_choice": "어휘 선택 경향",
+  "common_phrases": ["특정 빈도로 반복되는 표현들"],
+  "emotional_tone": "감정 표현 강도 + 방향",
+  "irony_or_sarcasm": "반어/해학/냉소 사용 여부",
+  "slang_or_dialect": "비속어 / 인터넷체 / 방언 사용 여부",
+  "pacing": "문장 리듬 (빠름 / 보통 / 느림)"
+}
+```
+
+#### 개선 방식
+- 새롭게 개선한 방식은 **문학 작품의 문체**부터 **캐릭터성이 강한 문체**까지 적용 가능하며, **문체 재현**에 초점을 맞추어 style_prompt 구조를 만들었다.
+
+```json
+    # 0. 컨셉 정의
+    character_concept   : str        = Field(description="작성자를 정의하는 페르소나 별명 (예: 등산 동호회 아재, 시니컬한 고등학생, 애교 많은 냥냥이)")
+    # 1. 기본 언어 구조
+    tone                : str        = Field(description="글의 전반적 분위기 (예: 담백함, 과장됨, 회의적, 몽환적)")
+    formality           : str        = Field(description="격식/비격식 수준 (예: 완전 반말, '해요'체, 인터넷 통신체)")
+    sentence_length     : str        = Field(description="평균 문장 길이 (예: 호흡이 짧고 간결함, 만연체)")
+    sentence_structure  : str        = Field(description="문장 구성 특징 (예: 주어 생략 빈번, 명사형 종결, 의식의 흐름대로 나열)")
+    pacing              : str        = Field(description="글의 리듬감 (예: 급박함, 느긋함, 뚝뚝 끊김)")
+    # 2. 캐릭터 시그니처 (Skin & Costume)
+    sentence_endings    : List[str]  = Field(description="자주 쓰이는 종결 어미 리스트 (예: ~함, ~다능, ~냐옹)")
+    speech_quirks       : str        = Field(description="말투의 뚜렷한 버릇 (예: 말끝 흐리기, 불필요한 추임새, 사투리)")
+    punctuation_style   : str        = Field(description="문장 부호 및 시각적 특징 (예: 띄어쓰기 대신 마침표(...) 남발, 물결표(~~), 느낌표 다수)")
+    special_syntax      : str        = Field(description="특수 문법/밈 (예: 괄호()로 속마음 표시, 초성(ㅋㅋ) 사용, 3인칭 화법)")
+    # 3. 어휘 (Vocabulary)
+    lexical_choice      : str        = Field(description="어휘 선택 수준 (예: 전문 용어, 인터넷 은어, 아재 개그, 감성적 고유어)")
+    emotional_tone      : str        = Field(description="감정 표현 방식 (예: 직접적 표출, 비꼬기(Sarcasm), 무미건조)")
+```
+
+#### 문체 재현 결과 비교
+1. 기존 방식
+- 짧은 예시에도 문체가 제대로 재현 되지 않는 부분이 생긴다. common_phrases가 부자연스럽게 반복된다.
+
+```
+아침에 늦잠 자서 배고픔을 못 참았냥. 밥 못 먹고 넘 아쉬웠다냥.
+
+점심엔 라면 먹었는데, 진짜 맛있었다냥. 배부르고 행복했어요.
+
+저녁에는 삼겹살 구워 먹었다냥. 오늘 하루 완전 즐거웠다냥.
+```
+
+2. 개선 방식
+
+```
+오늘 아침은 귀찮아서 늦잠 잤다냥, 밥을 굶은 게 좀 아쉽다냥.  
+
+점심에는 라면 한 그릇 뚝딱! 맛있게 먹었고, 배부른 기분이 좋았다냥.  
+
+저녁에는 삼겹살 구워 먹었는데, 냄새도 좋고 즐거운 하루였다냥.
+```
+---
+
+# 최종 결론
+
+기술적으로 logits steering, rerank 기반 선택 등 **고난도 접근을 충분히 실험**하였다.  
+그러나 **실제 서비스 요구사항(속도, 비용, 안정성, 스트리밍)**을 모두 충족한 방식은 결국: **메모 단위 직접 생성 방식** 이었다.
+
+즉,
+
+> *기술적 난이도를 높이기 위한 다양한 시도를 수행했으나, 최종적으로는 프롬프트 기반 직접 생성 방식이 가장 실용적이고 품질도 우수했다.*
+
+---
+
+## merge 결과 비교
+
+---
+
+### **1. 기존 full-prompt (3.20s, 스트리밍 O)**
+
+```
+자고 싶어! 오늘 좀 피곤했어 잉! 아침은 굶었다니, 배고프긴 했지롱~ 하지만 뭐, 자주 안 먹는 거니까 익숙해져야 할까봐. 학교 가려고 했는데 결국 수업 시간엔 코딩만 했지 뭐야. 슬슬 강의 들어야 하는데 막상 가면 나만 피해갈 곳이 있는 기분? 그냥 딴짓이나 하게 되네. 집으로 돌아가는 길에 전기 통닭 구이 트럭 봤어. 솔직히 냄새가 엄청 강해서 '이거 먹고 싶다!' 했지. 하마터면 살 뻔했잖아! 휴, 또 먹고 싶어지는 냄새라니. 집에 와서 파스타 시켜 먹었어. 그래도 좀 긴장했지만 꽤 맛있었잉! 아직 할 일이 많은데 벌써 11시라니, 밤새야 될지도 모르겠다. 좀 걱정돼도 별수 없지 뭐. 그냥 맘 편히 자야지 하며 또 배고픔을 달래는 중. 머리가 좀 멍하니까 오늘 하루는 뭐 별 의미도 없고 그냥 그런 날이었구나 싶네. 오늘도 다 끝났어. 내일은 뭘 더 참아야 할까? 싶은 생각이 들기도 하고. 어차피 별 기대도 안 되니까, 그냥 이렇게 흘러가는 대로 살아야지. 아무것도 기대하지 않기, 그게 제일 편한 것 같아. 오늘도 이겼네, 뭔가 쓸쓸하지만 어쩔 수 없지. 내일은 또 어떤 일이 기다리고 있을까? 모르겠어, 그냥 자고 싶어!
+```
+---
+
+### **2. 후보 3 → rerank (11.71s, 스트리밍 불가)**
+
+```
+오늘 아침에는 밥을 안 먹었어. 원래도 자주 거른 편인데 오늘은 특히 배가 고프더라지롱~ 아무것도 하기 싫어서 그런가? 배고픈데 그냥 넘어갔지, 뭐. 이게 다 뭐하는 짓인지 모르겠네 잉!
+오늘은 학교에서 수업 들으려고 했는데 결국엔 코딩만 하게 됐네. 수업 들어야 하는 건 알면서도 자꾸 내 할 일만 하게 되니까, 좀 답답하다잉~ 언제쯤 정신 차릴까?
+길을 걷다가 전기 통닭 구이 트럭을 봤어. 와, 냄새가 그냥 미쳤다잉! 정말 먹고 싶게 만드는 향기였어. 하마터면 살 뻔했네, 냄새에 홀려서 말이야. 휴, 냄새만으로도 하루가 다 가는 것 같아서 웃기더라. 다음에는 꼭 사 먹어야지, 이 냄새에 이기지 못하겠어~
+집에 돌아오자마자 파스타를 주문해서 먹었지롱~ 근데 할 일이 이렇게 많은데 벌써 밤 11시라니, 정말 시간 가는 줄 몰라 잉! 오늘 밤은 밤새야 할지도 모르겠어, 완전 피곤하네. 몸이 말을 안 들으니까 그냥 멍하니 있어버림. 이러다 다 망하는 거 아니겠지?
+```
+
+---
+
+### **3. 메모 단위 direct-output (4.88s, 스트리밍 가능)**
+
+```
+아침에 밥을 굶었어. 원래도 자주 안 먹는 편인데 오늘은 유독 배고파서 좀 이상했지롱~ 아무것도 안 먹었더니 더 허기지고 귀찮아졌어. 왜 이렇게 배고프지? 이러다 진짜 굶어 죽을지도 모르겠네, 잉!
+학교에 가서 수업을 들으려고 했는데 결국 수업시간에는 코딩만 하고 말았어. 슬슬 수업도 들어야 하는데 막상  가면 내 할 것만 하게 되지 뭐~ 그냥 내가 하고 싶은 것만 하게 되는 게 습관인가 봐. 나중에 후회할지도 모르겠네, 잉!
+집에 가는 길에 전기 통닭 구이 트럭을 봤어. 냄새가 정말 강렬해서 정신이 나갈 것 같았지롱~ 완전 먹고 싶어서 참았는데 하마터면 살 뻔했어. 휴, 배고픔이 이렇게 유혹을 이길 수 없게 만든다니까. 그 냄새 때문에 집에 빨리 가야겠다는 생각이 들었어. 그냥 지나치기 너무 아쉬워서 좀 더 가까이 가보고 싶었지만 참았지. 역시 배고픔은 나를 이렇게 몰아붙이네, 잉!
+집에 와서 파스타를 시켜 먹었어. 아직 할 일이 많은데 벌써 11시라니, 시간 진짜 빠르다잉~ 오늘 밤새야 할지도 모르겠네, 아무것도  하기 싫지롱~ 나중에 후회할까 봐 걱정인데, 그냥 배불리 먹고 누워버릴까 싶다. 피곤도 몰려오고, 뭐 어쩌겠어, 오늘은 그냥 이렇게 넘기려고~ 밤이 깊어질수록 점점 더 귀찮아지고 있지롱~ 완전 지쳐서 그냥 잤으면 좋겠네, 잉!
+```
 
