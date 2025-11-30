@@ -999,26 +999,26 @@ Ran all test suites.
     - Testing Result
 
 ```
-================================================ tests coverage ================================================ 
-_______________________________ coverage: platform win32, python 3.10.18-final-0 _______________________________ 
+===================================== tests coverage ===================================== 
+____________________ coverage: platform win32, python 3.10.18-final-0 ____________________ 
 
 Name                                           Stmts   Miss  Cover   Missing
 ----------------------------------------------------------------------------
 ai\services\analysis\diary_service.py             22      0   100%
 ai\services\analysis\routes.py                    26      0   100%
 ai\services\analysis\summary_service.py           38      0   100%
-ai\services\extract\extract_service.py            45      3    93%   35, 57-58
-ai\services\extract\extract_style_profile.py      10      0   100%
+ai\services\extract\extract_service.py            41      1    98%   35
+ai\services\extract\extract_style_profile.py      28      1    96%   29
 ai\services\extract\routes.py                     26      0   100%
 ai\services\image\image_service.py                55      2    96%   46, 98
 ai\services\image\routes.py                       27      4    85%   26-27, 43-44
-ai\services\merge\merge_service.py                86      6    93%   45, 50, 158, 166, 179, 184
-ai\services\merge\routes.py                       35      0   100%
+ai\services\merge\merge_service.py                86      6    93%   41, 46, 158, 166, 179, 184
+ai\services\merge\routes.py                       41     14    66%   41, 46-74
 ai\services\stt\routes.py                         14      1    93%   20
 ai\services\stt\stt_service.py                    13      1    92%   22
 ----------------------------------------------------------------------------
-TOTAL                                            397     17    96%
-============================================= 31 passed in 46.26s ============================================== 
+TOTAL                                            417     30    93%
+============================= 30 passed in 63.19s (0:01:03) ============================== 
 
 ```
 ## 3.2 Acceptance Testing
