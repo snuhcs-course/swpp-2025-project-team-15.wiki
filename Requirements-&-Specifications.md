@@ -6,6 +6,7 @@
 | 1.1 | 2025-10-05 | added Competitive Landscape and Functional/Nonfunctional requirements |
 | 1.2 | 2025-10-19 | added user story(5) and updated Competitive Landscape |
 | 1.3 | 2025-11-26 | changed Landscape |
+| 1.4 | 2025-11-30 | wireframe update |
 
 
 ## Project abstract
