@@ -1001,7 +1001,38 @@ Our project adopts the MVVM (Model–View–ViewModel) architecture.
     - Goal: > 90%
 
     - Testing Result
-
+--------------------------------|---------|----------|---------|---------|------------------------
+File                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s      
+--------------------------------|---------|----------|---------|---------|------------------------
+All files                       |   93.03 |     83.7 |   87.71 |      94 |                        
+ sumdays-backend                |    87.5 |      100 |       0 |    87.5 |                        
+  app.js                        |    87.5 |      100 |       0 |    87.5 | 10                     
+ sumdays-backend/controllers    |   91.78 |    83.76 |   89.18 |   92.64 |                        
+  authController.js             |     100 |      100 |     100 |     100 |                        
+  dailyController.js            |   76.92 |       70 |   55.55 |   78.94 | ...149,156-157,171,189 
+  memosController.js            |   90.76 |    94.44 |     100 |   90.76 | 35,57-58,79,100,127    
+  photosController.js           |   94.33 |    92.85 |     100 |      94 | 50,76,103              
+  syncController.js             |   97.43 |    69.44 |     100 |     100 | 46,80-97,103-152       
+ sumdays-backend/controllers/ai |   92.71 |     83.6 |   89.47 |   94.36 |                        
+  analyzeController.js          |   86.66 |    81.25 |   77.77 |   85.36 | 33,50-51,141,213-265   
+  extractController.js          |     100 |       70 |     100 |     100 | 17,40-43               
+  mergeController.js            |     100 |    94.73 |     100 |     100 | 72                     
+  ocrController.js              |   89.18 |    83.33 |     100 |   94.28 | 85-86                  
+  sttController.js              |   94.44 |       75 |     100 |     100 | 27                     
+ sumdays-backend/db             |     100 |      100 |     100 |     100 |                        
+  db.js                         |     100 |      100 |     100 |     100 |                        
+ sumdays-backend/routes         |     100 |      100 |     100 |     100 |                        
+  ai.js                         |     100 |      100 |     100 |     100 |                        
+  auth.js                       |     100 |      100 |     100 |     100 |                        
+  index.js                      |     100 |      100 |     100 |     100 |                        
+ sumdays-backend/routes/db      |     100 |      100 |     100 |     100 |                        
+  daily.js                      |     100 |      100 |     100 |     100 |                        
+  memos.js                      |     100 |      100 |     100 |     100 |                        
+  photos.js                     |     100 |      100 |     100 |     100 |                        
+  sync.js                       |     100 |      100 |     100 |     100 |                        
+--------------------------------|---------|----------|---------|---------|------------------------
+Test Suites: 1 failed, 10 passed, 11 total
+Tests:       2 failed, 75 passed, 77 total
 ```
 --------------------------------|---------|----------|---------|---------|---------------------------------------
 File                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
