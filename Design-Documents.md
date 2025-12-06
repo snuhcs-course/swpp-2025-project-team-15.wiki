@@ -163,13 +163,13 @@ Ensures nickname uniqueness and applies the update for the authenticated user.
 > Manages photo creation, deletion, and reordering for diary entries.
 
 - **`syncData(req, res)`**  
-  Receives locally edited and deleted data from the client and synchronizes it to the   ㄴㄴserver.
+  Receives locally edited and deleted data from the client and synchronizes it to t he server.
 Includes an upsert mechanism for memo, daily_entry, week_summary, and user_style tables, as well as deletion handling.
-Automatically creates a user record if the userId does not exis.  
+Automatically creates a user record if the userId does not exisT.  
 
 - **`fetchServerData(req, res)`**  
   Fetches all server-side data related to the authenticated user, including memo, daily_entry, week_summary, and user_style, and returns them to the client.
-.  
+
 
 
 ---
