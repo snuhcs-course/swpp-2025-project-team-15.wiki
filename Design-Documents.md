@@ -414,7 +414,7 @@ Automatically creates a user record if the userId does not exisT.
   }
 }
 
-``
+---
 
 ## 🤖 AI Features
 
