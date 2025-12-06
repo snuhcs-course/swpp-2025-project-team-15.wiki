@@ -56,11 +56,16 @@ These are users who would benefit most from Sumdays' differentiated AI-powered f
 ### User Stories
 
 1. Recording a Memo  
-As a user who simply writes down what comes to mind during the day (text, voice, photo), I want to be able to record every moment without the complicated writing process. That way, at the end of the day, AI can gather these pieces and create a natural diary.
+As a user who wants to capture important moments throughout the day,
+I want to quickly create memos using text or voice,
+so that user can easily record thoughts and events before I forget them.
   
 | Given | When | Then |
 |---|---|---|
-| The user is accessing the app to journal during the day. | The user records a spontaneous thought or event as a fragmented memo using text, photo, or voice. | The app saves the memo, and the AI prepares to reconstruct it into a natural diary entry. |
+| The user has accessed the memo creation workflow. | The user inputs valid textual content and confirms submission. | The system generates a new memo entry and incorporates it into the user’s memo collection |
+| . | . | . |
+| . | . | . |
+| . | . | . |
   
 2. Edit Diary & Reflect Style  
 As a user who checks my previous diary, I want to be able to correct things I don't like in generated diary or reflect my writing style (previously scanned diary). That way, the results feel like my diary.
