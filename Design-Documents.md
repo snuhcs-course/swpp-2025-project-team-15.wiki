@@ -160,7 +160,7 @@ Ensures nickname uniqueness and applies the update for the authenticated user.
 ---
 
 ## **5. SyncController**
-> Manages photo creation, deletion, and reordering for diary entries.
+> Handles two-way synchronization between the mobile client and server, including upserting edited data, deleting removed items, and sending server-side records back to the client.
 
 - **`syncData(req, res)`**  
   Receives locally edited and deleted data from the client and synchronizes it to t he server.
@@ -348,6 +348,75 @@ Automatically creates a user record if the userId does not exisT.
 </details>
 
 ---
+
+---
+
+## 📝 DB: Sync
+
+| Function | Description | Endpoint | Method |
+|-----------|-------------|-----------|---------|
+| Push Local Changes → Server | Sends deleted & edited items from the client to the server | `/api/daily/{date}/memos` | POST |
+| Fetch Server Data → Local | Retrieves server-side data for full local reconstruction | `/api/daily/{date}/memos/{inner_id}` | GET |
+
+<details>
+<summary>📄 POST /api/db/Sync</summary>
+
+```json
+{
+  "deleted": {
+    "memo": [1, 5, 8],
+    "dailyEntry": ["2025-01-03"],
+    "userStyle": ["modern"],
+    "weekSummary": ["2025-01-01"]
+  },
+  "edited": {
+    "memo": [
+      {
+        "room_id": "2025-01-05",
+        "content": "New memo",
+        "timestamp": "14:22",
+        "date": "2025-01-05",
+        "memo_order": 2,
+        "type": "text"
+      }
+    ],
+    "dailyEntry": [
+      {
+        "date": "2025-01-05",
+        "diary": "Great day!",
+        "keywords": ["happy", "progress"],
+        "aiComment": "Nice job!",
+        "emotionScore": 0.82,
+        "emotionIcon": "😊",
+        "themeIcon": "sun",
+        "photoUrls": ["photo1.png", "photo2.png"]
+      }
+    ],
+    "weekSummary": [
+      {
+        "startDate": "2025-01-01",
+        "endDate": "2025-01-07",
+        "diaryCount": 5,
+        "emotionAnalysis": {},
+        "highlights": [],
+        "insights": {},
+        "summary": {}
+      }
+    ],
+    "userStyle": [
+      {
+        "styleId": "minimal",
+        "styleName": "Minimalist",
+        "styleVector": [0.1, 0.9],
+        "styleExamples": [],
+        "stylePrompt": {},
+        "sampleDiary": "Calm and empty."
+      }
+    ]
+  }
+}
+
+```
 
 ## 🤖 AI Features
 
