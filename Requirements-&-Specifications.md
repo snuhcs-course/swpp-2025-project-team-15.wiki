@@ -75,12 +75,11 @@ so that I can review my entire day as a diray and feedback
 
 | Given | When | Then |
 |---|---|---|
-| The user initiates the merge process from the memo summary view. | The user taps the central Sum button. | The system transitions to the merge interface. |
-| The merge interface is active with draggable memo items. | The user drags one memo over another. | The target memo becomes visually highlighted to indicate a possible merge. |
-| A memo is dragged and released onto another memo. | The user drops one memo on top of another. | The system merges the two memos and displays the combined content. |
-| Network connectivity is required for processing the merge. | The user attempts a merge during unstable or unavailable connection. | The system cancels the merge and restores both memos to their original state while notifying the user of the failure. |
-| A merge action has been completed. | The user performs an undo action. | The system restores the memo state to before the merge. |
-| The user chooses to proceed without merging further. | The user taps the Skip button. | The system navigates to the diary view, where the merged result and AI-generated feedback are displayed. |
+| The user has created multiple memos | The user taps the central Sum button. | The system transitions to the merge interface. |
+| The merge interface is active with draggable memo items. | The user drops one memo on top of another. | The system merges the two memos and displays the combined content. |
+| The merge interface is active with draggable memo items. | The user attempts a merge during unstable or unavailable connection. | The system cancels the merge and restores both memos to their original state while notifying the user of the failure. |
+| A merge action has been completed. | The user taps undo button. | The system restores the memo state to before the merge. |
+| The user prefers not to perform additional manual merges and wants to proceed quickly. | The user taps the Skip button. | The system navigates to the diary view, where the merged result and AI-generated feedback are displayed. |
 
 
 3. edit diary  
