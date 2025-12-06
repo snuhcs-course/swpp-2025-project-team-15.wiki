@@ -82,7 +82,7 @@ so that I can review my entire day as a diray and feedback
 | The user prefers not to perform additional manual merges and wants to proceed quickly. | The user taps the Skip button. | The system navigates to the diary view, where the merged result and AI-generated feedback are displayed. |
 
 
-3. edit diary  
+3. Edit diary  
 As a user who wants to refine my daily record,
 I want to edit my existing diary and manage attached photos,
 so that I can keep my entries accurate and receive updated AI feedback that reflects my changes  
@@ -113,9 +113,9 @@ so that reading and maintaining my diary feels more enjoyable and emotionally al
 
 | Given | When | Then |
 |---|---|---|
-| The user is personalizing diary appearance. | The user selects a diary style. | The chosen style becomes active for future diary entries. |
+| The user is personalizing diary style. | The user selects a specific diary style. | The chosen style becomes active for future diary entries. |
 | The user wants to create a new custom style. | The user provides required text/images and runs style extraction. | A new style is generated and added to the style list. |
-| Style extraction requires sufficient input. | The user submits fewer than the required items. | The system prevents extraction and provides guidance. |
+| The user wants to create a new custom style. | The user submits fewer than the required items. | The system prevents extraction and provides guidance. |
 
 
 6. Backup & Synchronization  
@@ -125,8 +125,8 @@ so that I can restore my content anytime I reinstall the app or log in on a new 
 
 | Given | When | Then |
 |---|---|---|
-| The user wants to preserve diary data. | The user initiates a manual backup. | The system uploads the latest data to the server. |
-| The user logs in on a new device. | The system loads the user’s stored data. | The calendar and diary content appear restored. |
+| The user wants to preserve diary data. | A backup operation is triggered, either manually by the user or automatically by the system. | The system uploads the latest data to the server. |
+| The user logs in on a new device. | The system loads the user’s stored data. | The user data appear restored. |
 | Incorrect credentials are provided. | The user attempts to log in. | The system displays an authentication error. |
 
 
@@ -137,8 +137,8 @@ so that I can reflect on my progress, gain motivation to continue writing, and b
 
 | Given | When | Then |
 |---|---|---| 
-| The user wants insight into writing patterns. | The user opens the statistics section. | Weekly diary summaries and metrics are displayed. |
-| The statistics view spans multiple weeks. | The user navigates across time ranges. | The system updates the view to the corresponding week. |
+| The user wants to review weekly diary statistics. | The user opens the statistics section. | Weekly diary summaries and metrics are displayed. |
+| The statistics section contains data for several weeks. | The user navigates to another week. | The view refreshes to show metrics for the newly selected week. |
 
 ---
 
