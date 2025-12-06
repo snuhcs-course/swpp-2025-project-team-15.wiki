@@ -99,7 +99,14 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
   Validates email and password, queries the `users` table, compares hashed password using **bcrypt**, and returns a **JWT** token with user info.  
 
 - **`signup(req, res)`**  
-  Checks for duplicate email, hashes the password, inserts a new user into the `users` table, and returns a success response.  
+  Checks for duplicate email, hashes the password, inserts a new user into the `users` table, and returns a success response. 
+
+- **`changePassword(req, res)`**  
+  Changes the user's password. Validates the current password, hashes the new password, and updates the user record in the database. 
+
+- **`changeNickname(req, res)`**  
+  Updates the user's nickname.
+Ensures nickname uniqueness and applies the update for the authenticated user.  
 
 ---
 
@@ -152,7 +159,22 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
 
 ---
 
-## **5. DB Connection (db/db.js)**
+## **5. SyncController**
+> Manages photo creation, deletion, and reordering for diary entries.
+
+- **`syncData(req, res)`**  
+  Receives locally edited and deleted data from the client and synchronizes it to the   ㄴㄴserver.
+Includes an upsert mechanism for memo, daily_entry, week_summary, and user_style tables, as well as deletion handling.
+Automatically creates a user record if the userId does not exis.  
+
+- **`fetchServerData(req, res)`**  
+  Fetches all server-side data related to the authenticated user, including memo, daily_entry, week_summary, and user_style, and returns them to the client.
+.  
+
+
+---
+
+## **6. DB Connection (db/db.js)**
 > Handles MySQL connection pooling and query execution.
 
 - **`mysql.createPool()`**  
