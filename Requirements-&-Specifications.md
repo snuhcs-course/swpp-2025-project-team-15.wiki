@@ -83,10 +83,10 @@ so that I can review my entire day as a diray and feedback
 | The user chooses to proceed without merging further. | The user taps the Skip button. | The system navigates to the diary view, where the merged result and AI-generated feedback are displayed. |
 
 
-3. edit diary
+3. edit diary  
 As a user who wants to refine my daily record,
 I want to edit my existing diary and manage attached photos,
-so that I can keep my entries accurate and receive updated AI feedback that reflects my changes
+so that I can keep my entries accurate and receive updated AI feedback that reflects my changes  
 
 | Given | When | Then |
 |---|---|---|
@@ -95,10 +95,10 @@ so that I can keep my entries accurate and receive updated AI feedback that refl
 | The user manages attached photos. | The user adds or removes a photo. | The photo list updates to reflect the change. |
 
 
-4. View Diary 
+4. View Diary   
 As a user who wants to revisit past memories,
 I want to select a specific date from the calendar and view its diary entry,
-so that I can easily reflect on previous experiences and emotions.
+so that I can easily reflect on previous experiences and emotions.  
 
 | Given | When | Then |
 |---|---|---|
@@ -107,10 +107,10 @@ so that I can easily reflect on previous experiences and emotions.
 | The user navigates across months. | The user changes the visible month. | The calendar updates to the selected month. |
 
 
-5. Customize Diary Style
+5. Customize Diary Style  
 As a user who values personalization,
 I want to customize the  diary style of my diary,
-so that reading and maintaining my diary feels more enjoyable and emotionally aligned.
+so that reading and maintaining my diary feels more enjoyable and emotionally aligned.  
 
 | Given | When | Then |
 |---|---|---|
@@ -119,10 +119,10 @@ so that reading and maintaining my diary feels more enjoyable and emotionally al
 | Style extraction requires sufficient input. | The user submits fewer than the required items. | The system prevents extraction and provides guidance. |
 
 
-6. Backup & Synchronization
+6. Backup & Synchronization  
 As a user who wants my diary data to be safely preserved,
 I want all my memos, diary entries, photos, and personalized styles to be automatically backed up to a server,
-so that I can restore my content anytime I reinstall the app or log in on a new device
+so that I can restore my content anytime I reinstall the app or log in on a new device  
 
 | Given | When | Then |
 |---|---|---|
@@ -131,10 +131,10 @@ so that I can restore my content anytime I reinstall the app or log in on a new 
 | Incorrect credentials are provided. | The user attempts to log in. | The system displays an authentication error. |
 
 
-7. Statistics
+7. Statistics  
 As a user who wants to understand my weekly summary and writing habits over time,
 I want to review weekly  diary statistics
-so that I can reflect on my progress, gain motivation to continue writing, and better understand myself."
+so that I can reflect on my progress, gain motivation to continue writing, and better understand myself."  
 
 | Given | When | Then |
 |---|---|---| 
