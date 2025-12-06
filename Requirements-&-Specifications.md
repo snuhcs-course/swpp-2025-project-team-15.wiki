@@ -68,10 +68,10 @@ so that user can easily record thoughts and events before I forget them.
 | Voice memo creation relies on network-based recognition. | The user completes a recording but network conditions prevent transcription. | The system removes the temporary indicator and displays a message indicating that speech recognition could not be completed. |
 
 
-2. Merge Memo
+2. Merge Memo  
 As a user who writes multiple memos a day,
 I want them to be automatically combined into a single diary entry,
-so that I can review my entire day as a diray and feedback
+so that I can review my entire day as a diray and feedback  
 
 | Given | When | Then |
 |---|---|---|
