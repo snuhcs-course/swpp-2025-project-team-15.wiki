@@ -15,24 +15,24 @@
 # 2. System Design
 ## 2.1 System Architecture
 ### 2.1.1 High-level Architecture
-<img width="787" height="428" alt="high_level_architecture_new" src="https://github.com/user-attachments/assets/f9d3da16-b128-4e90-b66a-393891089bb0" />
 
+<img width="482" height="188" alt="image" src="https://github.com/user-attachments/assets/5435c499-62fc-499c-9dbd-22b6b8c3f3f5" />
 
 Our project consists of a frontend and a backend.
-
 The frontend is an Android application developed in Kotlin. It uses the Retrofit library for all HTTP communication with the backend API server. This part of the application is responsible for the user interface and all user-facing logic.
-
 The backend server is deployed on an AWS EC2 instance. It is built on Node.js using the Express framework. The server interacts with a MySQL database to store and manage project data.
-
 For authentication, the backend uses bcrypt to securely hash and compare user passwords and generates JWTs (JSON Web Tokens) upon successful login.
 
 The overall architecture follows a standard client-server model:
 
-Retrofit (Android) ↔ Express (Node.js): All user requests, such as logging in or creating a memo, are sent from the Android app to the Express server.
+- Retrofit (Android) ↔ Express (Node.js): All user requests, such as logging in or creating a memo, are sent from the Android app to the Express server.
 
-Express (Node.js) ↔ MySQL: The Express server accesses the MySQL database to perform data operations, such as storing new memos or retrieving user information.
+- Express (Node.js) ↔ MySQL: The Express server accesses the MySQL database to perform data operations, such as storing new memos or retrieving user information.
 
-JWT: After a successful login, the Express server provides a JWT to the client, which is then used to authenticate subsequent API requests.
+- Express (Node.js) ↔ Flask (Python): The Express server validates and forwards AI-related requests from the client to the Flask server, while the Flask server performs the actual AI processing—such as LLM calls, embeddings, and OCR—and returns the results back to Express.
+
+- JWT: After a successful login, the Express server provides a JWT to the client, which is then used to authenticate subsequent API requests.
+
 ### 2.1.2 MVC Diagram
 <img width="800" height="400" alt="Image" src="https://github.com/user-attachments/assets/8c8c943b-56a0-4b12-a99f-19ba462cec84" />
 
