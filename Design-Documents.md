@@ -416,6 +416,62 @@ Automatically creates a user record if the userId does not exisT.
 ```
 </details>
 
+<details>
+
+<summary>📄 POST /api/db/Sync</summary>
+
+```json
+{
+  "memo": [
+    {
+      "id": 32,
+      "user_id": 1,
+      "room_id": "2025-01-05",
+      "content": "New memo",
+      "timestamp": "14:22",
+      "date": "2022025-01-05",
+      "memo_order": 2,
+      "type": "text"
+    }
+  ],
+  "dailyEntry": [
+    {
+      "id": 11,
+      "user_id": 1,
+      "date": "2025-01-05",
+      "diary": "Great day!",
+      "keywords": "[\"happy\", \"progress\"]",
+      "aiComment": "Nice job!",
+      "emotionScore": 0.82,
+      "emotionIcon": "😊",
+      "themeIcon": "sun",
+      "photoUrls": "[\"photo1.png\", \"photo2.png\"]"
+    }
+  ],
+  "weekSummary": [
+    {
+      "startDate": "2025-01-01",
+      "endDate": "2025-01-07",
+      "emotionAnalysis": "{}",
+      "highlights": "[]",
+      "insights": "{}",
+      "summary": "{}"
+    }
+  ],
+  "userStyle": [
+    {
+      "styleId": "minimal",
+      "styleName": "Minimalist",
+      "styleVector": "[0.1, 0.9]",
+      "styleExamples": "[]",
+      "stylePrompt": "{}",
+      "sampleDiary": "Calm and empty."
+    }
+  ]
+}
+
+```
+</details>
 
 ---
 
