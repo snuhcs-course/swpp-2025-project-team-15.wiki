@@ -62,10 +62,11 @@ so that user can easily record thoughts and events before I forget them.
   
 | Given | When | Then |
 |---|---|---|
-| The user has accessed the memo creation workflow. | The user inputs valid textual content and confirms submission. | The system generates a new memo entry and incorporates it into the user’s memo collection |
-| . | . | . |
-| . | . | . |
-| . | . | . |
+| The user has entered the memo creation view. | The user provides valid text and confirms submission. | A new memo is created and added to the user’s memo collection. |
+| The memo creation view is active. | The user attempts to submit without entering any content. | The system blocks the submission and displays a message requesting memo content. |
+| The user initiates voice input for memo creation. | The user records audio and confirms the action. | The system processes the recording, shows a temporary indicator, and converts the recognized speech into a memo. |
+| Voice memo creation relies on network-based recognition. | The user completes a recording but network conditions prevent transcription. | The system removes the temporary indicator and displays a message indicating that speech recognition could not be completed. |
+
   
 2. Edit Diary & Reflect Style  
 As a user who checks my previous diary, I want to be able to correct things I don't like in generated diary or reflect my writing style (previously scanned diary). That way, the results feel like my diary.
