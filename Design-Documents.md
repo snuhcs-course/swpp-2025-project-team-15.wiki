@@ -10,6 +10,7 @@
 | 1.4 | 2025-11-02 | updated testing plans and results |
 | 1.5 | 2025-11-16 | updated class diagram and test results |
 | 1.6 | 2025-11-30 | updated class diagram/test results/api, added Failure Report |
+| 1.7 | 2025-12-07 | updated class diagram/test results |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -1149,7 +1150,42 @@ Our project adopts the MVVM (Model–View–ViewModel) architecture.
     - Goal: > 90%
 
     - Testing Result
-<img width="717" height="499" alt="Image" src="https://github.com/user-attachments/assets/60775e45-4a63-4d71-9cb5-59aef4be34d9" />
+
+```
+--------------------------------|---------|----------|---------|---------|--------------------------
+File                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s        
+--------------------------------|---------|----------|---------|---------|--------------------------
+All files                       |   92.47 |    83.14 |   85.45 |   93.45 |                          
+ sumdays-backend                |    87.5 |      100 |       0 |    87.5 |                          
+  app.js                        |    87.5 |      100 |       0 |    87.5 | 10                       
+ sumdays-backend/controllers    |   90.83 |     82.9 |   85.71 |   91.71 |                          
+  authController.js             |     100 |      100 |     100 |     100 |                          
+  dailyController.js            |   76.92 |       70 |   55.55 |   78.94 | ...8-149,156-157,171,189 
+  memosController.js            |   90.76 |    94.44 |     100 |   90.76 | 35,57-58,79,100,127      
+  photosController.js           |   94.33 |    92.85 |     100 |      94 | 50,76,103                
+  syncController.js             |   93.24 |    66.66 |    90.9 |   95.58 | 151-154                  
+ sumdays-backend/controllers/ai |   92.71 |     83.6 |   89.47 |   94.36 |                          
+  analyzeController.js          |   86.66 |    81.25 |   77.77 |   85.36 | 33,50-51,141,213-265     
+  extractController.js          |     100 |       70 |     100 |     100 | 17,40-43                 
+  mergeController.js            |     100 |    94.73 |     100 |     100 | 72                       
+  ocrController.js              |   89.18 |    83.33 |     100 |   94.28 | 85-86                    
+  sttController.js              |   94.44 |       75 |     100 |     100 | 27                       
+ sumdays-backend/db             |     100 |      100 |     100 |     100 |                          
+  db.js                         |     100 |      100 |     100 |     100 |                          
+ sumdays-backend/routes         |     100 |      100 |     100 |     100 |                          
+  ai.js                         |     100 |      100 |     100 |     100 |                          
+  auth.js                       |     100 |      100 |     100 |     100 |                          
+  index.js                      |     100 |      100 |     100 |     100 |                          
+ sumdays-backend/routes/db      |     100 |      100 |     100 |     100 |                          
+  daily.js                      |     100 |      100 |     100 |     100 |                          
+  memos.js                      |     100 |      100 |     100 |     100 |                          
+  photos.js                     |     100 |      100 |     100 |     100 |                          
+  sync.js                       |     100 |      100 |     100 |     100 |                          
+--------------------------------|---------|----------|---------|---------|--------------------------
+Test Suites: 11 passed, 11 total
+Tests:       77 passed, 77 total
+Snapshots:   0 total
+Time:        8.986 s
 ```
 
 - Flask Server
@@ -1159,8 +1195,8 @@ Our project adopts the MVVM (Model–View–ViewModel) architecture.
     - Testing Result
 
 ```
-===================================== tests coverage ===================================== 
-____________________ coverage: platform win32, python 3.10.18-final-0 ____________________ 
+========================================= tests coverage ========================================== 
+________________________ coverage: platform win32, python 3.10.18-final-0 _________________________ 
 
 Name                                           Stmts   Miss  Cover   Missing
 ----------------------------------------------------------------------------
@@ -1172,13 +1208,13 @@ ai\services\extract\extract_style_profile.py      28      1    96%   29
 ai\services\extract\routes.py                     26      0   100%
 ai\services\image\image_service.py                55      2    96%   46, 98
 ai\services\image\routes.py                       27      4    85%   26-27, 43-44
-ai\services\merge\merge_service.py                86      6    93%   41, 46, 158, 166, 179, 184
+ai\services\merge\merge_service.py                86      6    93%   41, 46, 158, 166, 179, 184     
 ai\services\merge\routes.py                       41     14    66%   41, 46-74
-ai\services\stt\routes.py                         14      1    93%   20
-ai\services\stt\stt_service.py                    13      1    92%   22
+ai\services\stt\routes.py                         14      1    93%   15
+ai\services\stt\stt_service.py                    21      0   100%
 ----------------------------------------------------------------------------
-TOTAL                                            417     30    93%
-============================= 30 passed in 63.19s (0:01:03) ============================== 
+TOTAL                                            425     29    93%
+======================================= 32 passed in 58.11s ======================================= 
 
 ```
 ## 3.2 Acceptance Testing
