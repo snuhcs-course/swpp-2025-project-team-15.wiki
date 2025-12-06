@@ -67,6 +67,7 @@ so that user can easily record thoughts and events before I forget them.
 | The user initiates voice input for memo creation. | The user records audio and confirms the action. | The system processes the recording, shows a temporary indicator, and converts the recognized speech into a memo. |
 | Voice memo creation relies on network-based recognition. | The user completes a recording but network conditions prevent transcription. | The system removes the temporary indicator and displays a message indicating that speech recognition could not be completed. |
 
+
 2. Merge Memo
 As a user who writes multiple memos a day,
 I want them to be automatically combined into a single diary entry,
@@ -81,6 +82,7 @@ so that I can review my entire day as a diray and feedback
 | A merge action has been completed. | The user performs an undo action. | The system restores the memo state to before the merge. |
 | The user chooses to proceed without merging further. | The user taps the Skip button. | The system navigates to the diary view, where the merged result and AI-generated feedback are displayed. |
 
+
 3. edit diary
 As a user who wants to refine my daily record,
 I want to edit my existing diary and manage attached photos,
@@ -91,6 +93,7 @@ so that I can keep my entries accurate and receive updated AI feedback that refl
 | The user is viewing an existing diary entry. | The user makes edits to the diary content. | The updated content is reflected immediately. |
 | The user finishes editing. | The user confirms saving the changes. | The system optionally updates AI feedback based on the edited content. |
 | The user manages attached photos. | The user adds or removes a photo. | The photo list updates to reflect the change. |
+
 
 4. View Diary 
 As a user who wants to revisit past memories,
@@ -103,6 +106,7 @@ so that I can easily reflect on previous experiences and emotions.
 | A date has no diary entry. | The user selects the empty date. | The system informs the user and guides them to create a new diary entry. |
 | The user navigates across months. | The user changes the visible month. | The calendar updates to the selected month. |
 
+
 5. Customize Diary Style
 As a user who values personalization,
 I want to customize the  diary style of my diary,
@@ -114,6 +118,7 @@ so that reading and maintaining my diary feels more enjoyable and emotionally al
 | The user wants to create a new custom style. | The user provides required text/images and runs style extraction. | A new style is generated and added to the style list. |
 | Style extraction requires sufficient input. | The user submits fewer than the required items. | The system prevents extraction and provides guidance. |
 
+
 6. Backup & Synchronization
 As a user who wants my diary data to be safely preserved,
 I want all my memos, diary entries, photos, and personalized styles to be automatically backed up to a server,
@@ -124,6 +129,7 @@ so that I can restore my content anytime I reinstall the app or log in on a new 
 | The user wants to preserve diary data. | The user initiates a manual backup. | The system uploads the latest data to the server. |
 | The user logs in on a new device. | The system loads the user’s stored data. | The calendar and diary content appear restored. |
 | Incorrect credentials are provided. | The user attempts to log in. | The system displays an authentication error. |
+
 
 7. Statistics
 As a user who wants to understand my weekly summary and writing habits over time,
