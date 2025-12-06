@@ -79,7 +79,7 @@ Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a 
 
 #### SettingsActivity
 
-<img width="900" height="900" alt="Blank diagram" src="https://github.com/user-attachments/assets/f859a0c0-57a3-4e58-bd1c-5f984583244e" />
+<img width="903" height="1085" alt="Blank diagram (2)" src="https://github.com/user-attachments/assets/0ee28fdb-58b2-400c-9bbf-7ebaafb6e6fa" />
 
 ### 2.2.2 Backend Class Diagram
 ![backend class diagram](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-15/main/docs/images/backend_diagram.png)
