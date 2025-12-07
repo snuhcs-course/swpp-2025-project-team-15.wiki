@@ -33,26 +33,51 @@ The overall architecture follows a standard client-server model:
 
 - JWT: After a successful login, the Express server provides a JWT to the client, which is then used to authenticate subsequent API requests.
 
-### 2.1.2 MVC Diagram
+### 2.1.2 MVVM Diagram
 <img width="800" height="400" alt="Image" src="https://github.com/user-attachments/assets/8c8c943b-56a0-4b12-a99f-19ba462cec84" />
 
-Our project follows the MVC (Model–View–Controller) architecture.
-The View is the Android app, where users write diaries, add memos, and request AI feedback.
-The Controller manages RESTful API endpoints like /api/daily and /api/ai/comment, handling validation, authentication, and data flow between the app and the server.
-The Model includes a Database (users, diaries, memos, photos, AI comments) and an AI Module that analyzes text and generates feedback.
-All communication uses JSON over HTTPS, ensuring secure and efficient data exchange with a clear separation of roles for maintainability and scalability.
-## 2.2. Class Diagrams and Data Models
-### 2.2.1 Android Class Diagram
-Our project's architecture can be summarized as a structured system with three main roles: the View, the Controller, and the Model.
+Our project follows a hybrid architecture composed of MVVM on the Android client and a REST-based multi-tier backend.
 
-1. View-Controller Separation
-The View and Controller are designed as separate components. The Views are represented by the XML layout files (e.g., activity_login.xml), which are responsible solely for the user interface. The Controllers, on the other hand, are the Activity classes (e.g., LoginActivity, DailyWriteActivity). They act as the central hub, taking user input from the View, processing it, and managing navigation between different screens.
+The **View layer** is the Android app, where users write diaries, create memos (text, voice), and request AI services such as merging, summarizing, and style extraction.
+The **ViewModel layer** manages UI state and business logic for each screen using LiveData and Kotlin Coroutines, ensuring lifecycle-aware data handling and a clean separation from the View.
+The **Model layer** includes both local data (e.g. Room database, UserStyle entities, memo/diary structures) and remote data sources accessed through Retrofit.
+
+On the server side, the Express (Node.js) server acts as the Controller, exposing RESTful endpoints like /api/daily, /api/db, and /api/ai/merge. It handles validation, authentication, and communication between the Android client and the AI service.
+The Flask AI Server functions as part of the Model layer, executing all AI-related logic—LLM calls, embeddings, OCR, and memo-to-diary processing—before returning results to the Express server.
+
+All communication between components uses JSON over HTTPS, ensuring secure, modular, and scalable interaction across the entire system.
+
+## 2.2. Class Diagrams and Data Models
+
+### 2.2.1 Android Class Diagram
+Our Android architecture is structured according to the MVVM pattern, separating UI rendering, UI logic, and data handling into independent components.
+
+1. View–ViewModel Separation
+
+The View is composed of XML layout files and Activities/Fragments
+(e.g., ActivitySettingsDiaryStyleBinding, DailyWriteActivity, SettingsActivity).
+These Views only render UI elements and forward user interactions to the ViewModel.
+
+The ViewModels (e.g., UserStyleViewModel, CalendarViewModel, MemoViewModel) manage all UI-related business logic, data transformations, and asynchronous processing using Coroutines.
+They expose observable LiveData/StateFlow values that the UI listens to, keeping the View layer passive and declarative.
 
 2. Independent Data and Business Logic
-Data and business logic are kept independent from the user interface. Data models like Memo and DateCell simply define the data's structure without any logic. The core business logic is handled by dedicated classes such as SessionManager (for authentication), CalendarUtils (for date calculations), and DiaryRepository (for data fetching). These classes operate independently and are called upon by the Controller when needed.
+
+Data and business logic are kept completely independent from UI components.
+
+- Models / Entities such as UserStyle, Memo, Diary(Daily) define the core data structures.
+- Room + DAO provide local persistence for user styles, diary drafts, settings and so on.
+- Repositories (e.g., MemoRepository, AnalysisRepository) coordinate data access between the local DB and remote API.
+- Utility modules (e.g., MemoMergeUtils, FileUtil) handle domain-specific logic independently of UI code.
+
+This design allows each layer to be isolated, maintainable, and easily testable.
 
 3. The Role of Adapters
-Adapters (e.g., MemoAdapter, DayAdapter) serve as a crucial bridge. They take a list of data models and convert them into a format that can be efficiently displayed by UI components like RecyclerView. This approach allows for a clean separation of concerns, ensuring that the UI can be updated efficiently without needing to manage the data directly, leading to a more robust and maintainable architecture.
+
+Adapters such as StyleCardAdapter, MemoAdapter, and MemoMergeAdapter serve as an essential bridge between data models and UI components like RecyclerView.
+They efficiently bind lists of UserStyle, diary entries, or memos to visual card-style components with animations, selection state, and gesture interactions.
+
+This ensures the View layer remains declarative and free from data manipulation logic, further reinforcing MVVM principles.
 
 #### login_registerationActivity
 
