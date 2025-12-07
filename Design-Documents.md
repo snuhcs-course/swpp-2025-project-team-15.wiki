@@ -10,7 +10,7 @@
 | 1.4 | 2025-11-02 | updated testing plans and results |
 | 1.5 | 2025-11-16 | updated class diagram and test results |
 | 1.6 | 2025-11-30 | updated class diagram/test results/api, added Failure Report |
-| 1.7 | 2025-12-07 | updated class diagram/test results |
+| 1.7 | 2025-12-07 | updated class diagram/test results/system architecture description |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -33,14 +33,15 @@ The overall architecture follows a standard client-server model:
 
 - JWT: After a successful login, the Express server provides a JWT to the client, which is then used to authenticate subsequent API requests.
 
-### 2.1.2 MVVM Diagram
-<img width="800" height="400" alt="Image" src="https://github.com/user-attachments/assets/8c8c943b-56a0-4b12-a99f-19ba462cec84" />
+### 2.1.2 MVVM 
+
+<img width="512" height="167" alt="image" src="https://github.com/user-attachments/assets/6544292c-67c2-4c95-b119-03ecad4109cd" />
 
 Our project follows a hybrid architecture composed of MVVM on the Android client and a REST-based multi-tier backend.
 
-The **View layer** is the Android app, where users write diaries, create memos (text, voice), and request AI services such as merging, summarizing, and style extraction.
-The **ViewModel layer** manages UI state and business logic for each screen using LiveData and Kotlin Coroutines, ensuring lifecycle-aware data handling and a clean separation from the View.
-The **Model layer** includes both local data (e.g. Room database, UserStyle entities, memo/diary structures) and remote data sources accessed through Retrofit.
+- The **View layer** is the Android app, where users write diaries, create memos (text, voice), and request AI services such as merging, summarizing, and style extraction.
+- The **ViewModel layer** manages UI state and business logic for each screen using LiveData and Kotlin Coroutines, ensuring lifecycle-aware data handling and a clean separation from the View.
+- The **Model layer** includes both local data (e.g. Room database, UserStyle entities, memo/diary structures) and remote data sources accessed through Retrofit.
 
 On the server side, the Express (Node.js) server acts as the Controller, exposing RESTful endpoints like /api/daily, /api/db, and /api/ai/merge. It handles validation, authentication, and communication between the Android client and the AI service.
 The Flask AI Server functions as part of the Model layer, executing all AI-related logic—LLM calls, embeddings, OCR, and memo-to-diary processing—before returning results to the Express server.
@@ -52,7 +53,9 @@ All communication between components uses JSON over HTTPS, ensuring secure, modu
 ### 2.2.1 Android Class Diagram
 Our Android architecture is structured according to the MVVM pattern, separating UI rendering, UI logic, and data handling into independent components.
 
-1. View–ViewModel Separation
+---
+
+**1. View–ViewModel Separation**
 
 The View is composed of XML layout files and Activities/Fragments
 (e.g., ActivitySettingsDiaryStyleBinding, DailyWriteActivity, SettingsActivity).
@@ -61,7 +64,9 @@ These Views only render UI elements and forward user interactions to the ViewMod
 The ViewModels (e.g., UserStyleViewModel, CalendarViewModel, MemoViewModel) manage all UI-related business logic, data transformations, and asynchronous processing using Coroutines.
 They expose observable LiveData/StateFlow values that the UI listens to, keeping the View layer passive and declarative.
 
-2. Independent Data and Business Logic
+---
+
+**2. Independent Data and Business Logic**
 
 Data and business logic are kept completely independent from UI components.
 
@@ -72,12 +77,16 @@ Data and business logic are kept completely independent from UI components.
 
 This design allows each layer to be isolated, maintainable, and easily testable.
 
-3. The Role of Adapters
+---
+
+**3. The Role of Adapters**
 
 Adapters such as StyleCardAdapter, MemoAdapter, and MemoMergeAdapter serve as an essential bridge between data models and UI components like RecyclerView.
 They efficiently bind lists of UserStyle, diary entries, or memos to visual card-style components with animations, selection state, and gesture interactions.
 
 This ensures the View layer remains declarative and free from data manipulation logic, further reinforcing MVVM principles.
+
+---
 
 #### login_registerationActivity
 
@@ -1165,9 +1174,7 @@ Our project adopts the MVVM (Model–View–ViewModel) architecture.
 | View | Robolectric + JaCoCo | >80% |
 
 - Testing Result
-<img width="600" height="800" alt="image" src="https://github.com/user-attachments/assets/7f7bf6e4-a347-4cee-b99e-91da7ca77ee4" />
-
-
+<img width="442" height="511" alt="image" src="https://github.com/user-attachments/assets/198e8c9b-66a5-45ec-acb5-2745f38cd1f8" />
 
 ### 3.1.2 Backend Testing
 - Node.js Express Server
