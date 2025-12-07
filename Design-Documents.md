@@ -16,7 +16,7 @@
 ## 2.1 System Architecture
 ### 2.1.1 High-level Architecture
 
-<img width="482" height="188" alt="image" src="https://github.com/user-attachments/assets/5435c499-62fc-499c-9dbd-22b6b8c3f3f5" />
+<img width="571" height="210" alt="Image" src="https://github.com/user-attachments/assets/e71e878f-c773-4ab3-a1c2-a623702eb2fe" />
 
 Our project consists of a frontend and a backend.
 The frontend is an Android application developed in Kotlin. It uses the Retrofit library for all HTTP communication with the backend API server. This part of the application is responsible for the user interface and all user-facing logic.
