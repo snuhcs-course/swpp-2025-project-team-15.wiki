@@ -195,7 +195,7 @@ Automatically creates a user record if the userId does not exisT.
 - This structure ensures modular, maintainable, and scalable backend design.  
 
 
-### 2.3.2 API Endpoints — Daily Entry & AI Service
+### 2.3.2 API Endpoints — DB & AI Service
 ## 💾 DB: Daily Entry
 
 | Function | Description | Endpoint | Method |
@@ -419,7 +419,7 @@ Automatically creates a user record if the userId does not exisT.
 
 <details>
 
-<summary>📄 POST /api/db/Sync</summary>
+<summary>📄 GET /api/db/Sync</summary>
 
 ```json
 {
